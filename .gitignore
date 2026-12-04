@@ -1,0 +1,155 @@
+# .gitignore – Shared by All Repositories
+
+# One file for every repository: CODESYS, web, Python tools and documentation.
+# Rules that do not apply to a repository cost nothing there.
+#
+# Order: secrets first, then generated files, then editor and OS noise.
+# A file that is already tracked stays tracked; remove it with:
+#   git rm --cached <file>
+
+# 1. Secrets – Never Commit
+# Environment files: only the example is committed.
+
+.env
+.env.*
+!.env.example
+
+# Keys, certificates, credentials.
+
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+secrets.*
+*.secret
+*.kdbx
+
+# Name lists for leak scans (names must never enter a repository).
+
+.leakwords
+
+# 2. CODESYS – Libraries and Device Files
+# Installed with CODESYS / ifm packages, not part of the repository.
+
+*.compiled-library
+*.library*
+*.device
+*.package*
+*.target
+*.dep
+*.expat
+
+# Own libraries ARE committed: uncomment when lib/ is created.
+# !lib/*.library
+
+# 3. CODESYS – Generated and Runtime Files
+# Rebuilt on every compile, login or download.
+
+*.~u
+*.bootinfo*
+*.compileinfo*
+*.precompilecache
+*.opt
+*.imgcache
+_cnc/
+
+*.app
+*.app.symbols
+*.app.info
+*.crc
+
+*.download
+*.upload
+*.trace
+*.profile
+
+# Trace recordings kept as test evidence: uncomment when needed.
+# !test/**/*.trace
+
+# 4. CODESYS – Project Archives
+# Attached to GitHub Releases per release tag, not committed.
+
+*.projectarchive
+
+# 5. Node / Web – Vite, TypeScript
+# Restored with npm install, rebuilt with npm run build.
+
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+*.tsbuildinfo
+*.local
+
+# 6. Python – tools/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 7. Tests – Reports
+test-results/
+playwright-report/
+
+# 8. Build Outputs
+bin/
+obj/
+out/
+*.exe
+*.dll
+*.so
+*.pdb
+
+# 9. Editors and IDE Cache
+/.settings/
+/.metadata/
+/workspace/
+/.cache/
+.vscode/
+.history/
+*.code-workspace
+*.suo
+*.user
+
+# 10. Operating System Files
+# Windows
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# Linux
+*~
+.nfs*
+
+# 11. Temporary Files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*.old
+*.orig
+*.rej
+*.class
+
+# Office lock files
+~$*

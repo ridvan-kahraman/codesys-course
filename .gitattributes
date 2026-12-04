@@ -1,0 +1,60 @@
+# Auto Normalize All Text Files to LF in Repo, Use CRLF in Working Directory on Windows
+* text=auto
+
+# ── Text Files ─────────────────────────────────────────────────────
+*.md        text
+*.txt       text
+*.csv       text
+*.ini       text
+*.json      text
+*.yaml      text
+*.yml       text
+*.xml       text
+*.gvl       text
+*.eds       text
+*.svg       text
+*.py        text
+*.ps1       text
+*.cs        text
+*.c         text
+*.cpp       text
+*.h         text
+
+# Windows Batch Files Must Keep CRLF
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# ST Export (Written by tools/codesys/export_st.py With LF)
+*.st        text eol=lf
+*.typ       text eol=lf
+
+# ── CODESYS Binary Files (Never Merge, Never Convert) ──────────────
+*.project           binary
+*.projectarchive    binary
+*.library           binary
+*.compiled-library  binary
+*.package           binary
+
+# Other Binary Files
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.bmp       binary
+*.ico       binary
+*.pdf       binary
+*.zip       binary
+*.7z        binary
+*.xlsx      binary
+*.xls       binary
+*.docx      binary
+*.pptx      binary
+
+# ── Diff Behaviour ─────────────────────────────────────────────────
+# PLCopenXML Is Machine Output: Store It, but Don't Print It in git diff
+**/xml/*.xml    -diff
+
+# ── GitHub Syntax Highlighting ─────────────────────────────────────
+*.st        linguist-language=Pascal
+*.typ       linguist-language=Pascal
+**/xml/*.xml    linguist-generated=true

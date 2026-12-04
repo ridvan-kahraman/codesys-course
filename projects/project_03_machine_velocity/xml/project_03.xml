@@ -1,0 +1,3312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21" creationDateTime="1970-01-01T00:00:00" />
+  <contentHeader name="project_03.project" modificationDateTime="1970-01-01T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="Device">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.02S" priority="1">
+            <pouInstance name="PRG_CFC" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" IntervalUnit="ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>cb6b2d33-bd59-4802-a78a-639e2a6ff5a7</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_CFC" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="startButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stopButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="emergencyOk">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Ok</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="safetyBarrierClosed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="lowVelocityButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="highVelocityButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="lowVelocityValue">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="200" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Value</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="highVelocityValue">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1000" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Value</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineReady">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Ready</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="startTimer">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Timer</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineStartTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#2s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Start Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="pieceProductionTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#1s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Production Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="blinkPieceProduct">
+                      <type>
+                        <derived name="BLINK" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Blink Piece Product</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="pieceProductCount">
+                      <type>
+                        <derived name="CTU" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Product Count</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="piecesNumber">
+                      <type>
+                        <WORD />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pieces Number</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineRunning">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineVelocity">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Velocity</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> CFC Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                  </ST>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/cfc" handleUnknown="implementation">
+                      <CFC>
+                        <inVariable localId="0">
+                          <position x="16" y="12" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>lowVelocityValue</expression>
+                        </inVariable>
+                        <inVariable localId="7">
+                          <position x="2" y="11" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>lowVelocityValue</expression>
+                        </inVariable>
+                        <connector localId="6" name="">
+                          <position x="-1" y="-2" />
+                          <connectionPointIn>
+                            <connection refLocalId="7" formalParameter="lowVelocityValue" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="9">
+                          <position x="2" y="13" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>0</expression>
+                        </inVariable>
+                        <connector localId="8" name="">
+                          <position x="-1" y="-2" />
+                          <connectionPointIn>
+                            <connection refLocalId="9" formalParameter="0" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="5" executionOrderId="5" typeName="EQ">
+                          <position x="12" y="10" />
+                          <inputVariables>
+                            <variable formalParameter="In1">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="6" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In2">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="8" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="Out1">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">operator</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="4" name="">
+                          <position x="-1" y="-2" />
+                          <connectionPointIn>
+                            <connection refLocalId="5" formalParameter="" />
+                          </connectionPointIn>
+                        </connector>
+                        <connector localId="10" name="">
+                          <position x="-1" y="-2" />
+                          <connectionPointIn>
+                            <connection refLocalId="0" formalParameter="lowVelocityValue" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="3" executionOrderId="4" typeName="MOVE">
+                          <position x="26" y="9" />
+                          <inputVariables>
+                            <variable formalParameter="EN">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="4" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In2">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="10" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="ENO">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="Out2">
+                              <connectionPointOut>
+                                <relPosition x="0" y="1" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">operator</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="2" name="">
+                          <position x="-1" y="-2" />
+                          <connectionPointIn>
+                            <connection refLocalId="3" formalParameter="" />
+                          </connectionPointIn>
+                        </connector>
+                        <outVariable localId="1" executionOrderId="1">
+                          <position x="42" y="12" />
+                          <connectionPointIn>
+                            <relPosition x="0" y="0" />
+                            <connection refLocalId="2" />
+                          </connectionPointIn>
+                          <expression>machineVelocity</expression>
+                        </outVariable>
+                        <inVariable localId="17">
+                          <position x="2" y="5" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>lowVelocityValue</expression>
+                        </inVariable>
+                        <connector localId="16" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="17" formalParameter="lowVelocityValue" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="19">
+                          <position x="2" y="7" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>0</expression>
+                        </inVariable>
+                        <connector localId="18" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="19" formalParameter="0" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="15" executionOrderId="3" typeName="NE">
+                          <position x="12" y="4" />
+                          <inputVariables>
+                            <variable formalParameter="In1">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="16" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In2">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="18" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="Out1">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">operator</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="14" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="15" formalParameter="" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="21">
+                          <position x="16" y="6" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>lowVelocityValue</expression>
+                        </inVariable>
+                        <connector localId="20" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="21" formalParameter="lowVelocityValue" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="13" executionOrderId="7" typeName="MOVE">
+                          <position x="26" y="3" />
+                          <inputVariables>
+                            <variable formalParameter="EN">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="14" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In2">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="20" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="ENO">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="Out2">
+                              <connectionPointOut>
+                                <relPosition x="0" y="1" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">operator</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="12" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="13" formalParameter="ENO" />
+                          </connectionPointIn>
+                        </connector>
+                        <outVariable localId="11" executionOrderId="2" storage="set">
+                          <position x="43" y="4" />
+                          <connectionPointIn>
+                            <relPosition x="0" y="0" />
+                            <connection refLocalId="12" />
+                          </connectionPointIn>
+                          <expression>machineReady</expression>
+                        </outVariable>
+                        <connector localId="23" name="">
+                          <position x="-1" y="-2" />
+                          <connectionPointIn>
+                            <connection refLocalId="3" formalParameter="ENO" />
+                          </connectionPointIn>
+                        </connector>
+                        <outVariable localId="22" executionOrderId="6" storage="reset">
+                          <position x="43" y="10" />
+                          <connectionPointIn>
+                            <relPosition x="0" y="0" />
+                            <connection refLocalId="23" />
+                          </connectionPointIn>
+                          <expression>machineReady</expression>
+                        </outVariable>
+                        <connector localId="25" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="13" formalParameter="" />
+                          </connectionPointIn>
+                        </connector>
+                        <outVariable localId="24" executionOrderId="8">
+                          <position x="42" y="6" />
+                          <connectionPointIn>
+                            <relPosition x="0" y="0" />
+                            <connection refLocalId="25" />
+                          </connectionPointIn>
+                          <expression>machineVelocity</expression>
+                        </outVariable>
+                        <inVariable localId="26">
+                          <position x="2" y="17" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>machineReady</expression>
+                        </inVariable>
+                        <connector localId="28" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="26" formalParameter="machineReady" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="30">
+                          <position x="2" y="19" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>safetyBarrierClosed</expression>
+                        </inVariable>
+                        <connector localId="29" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="30" formalParameter="safetyBarrierClosed" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="32">
+                          <position x="2" y="21" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>emergencyOk</expression>
+                        </inVariable>
+                        <connector localId="31" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="32" formalParameter="emergencyOk" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="34">
+                          <position x="2" y="23" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>startButton</expression>
+                        </inVariable>
+                        <connector localId="33" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="34" formalParameter="startButton" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="36">
+                          <position x="2" y="25" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>stopButton</expression>
+                        </inVariable>
+                        <connector localId="35" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="36" formalParameter="stopButton" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="27" executionOrderId="9" typeName="AND">
+                          <position x="19" y="17" />
+                          <inputVariables>
+                            <variable formalParameter="In1">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="28" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In2">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="29" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In3">
+                              <connectionPointIn>
+                                <relPosition x="0" y="2" />
+                                <connection refLocalId="31" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In4">
+                              <connectionPointIn>
+                                <relPosition x="0" y="3" />
+                                <connection refLocalId="33" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In5" negated="true">
+                              <connectionPointIn>
+                                <relPosition x="0" y="4" />
+                                <connection refLocalId="35" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="Out1">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">operator</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="40" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="27" formalParameter="" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="42">
+                          <position x="20" y="24" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>machineStartTime</expression>
+                        </inVariable>
+                        <connector localId="41" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="42" formalParameter="machineStartTime" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="39" executionOrderId="11" typeName="TON" instanceName="startTimer">
+                          <position x="32" y="17" />
+                          <inputVariables>
+                            <variable formalParameter="IN">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="40" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="PT">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="41" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="Q">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="ET">
+                              <connectionPointOut>
+                                <relPosition x="0" y="1" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">functionblock</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="38" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="39" formalParameter="Q" />
+                          </connectionPointIn>
+                        </connector>
+                        <outVariable localId="37" executionOrderId="10" storage="set">
+                          <position x="42" y="19" />
+                          <connectionPointIn>
+                            <relPosition x="0" y="0" />
+                            <connection refLocalId="38" />
+                          </connectionPointIn>
+                          <expression>machineRunning</expression>
+                        </outVariable>
+                        <inVariable localId="43">
+                          <position x="2" y="63" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>machineRunning</expression>
+                        </inVariable>
+                        <connector localId="45" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="43" formalParameter="machineRunning" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="47">
+                          <position x="2" y="65" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>pieceProductiontime/2</expression>
+                        </inVariable>
+                        <connector localId="46" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="47" formalParameter="pieceProductiontime/2" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="49">
+                          <position x="2" y="67" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>pieceProductiontime/2</expression>
+                        </inVariable>
+                        <connector localId="48" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="49" formalParameter="pieceProductiontime/2" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="44" executionOrderId="12" typeName="BLINK" instanceName="blinkPieceProduct">
+                          <position x="19" y="62" />
+                          <inputVariables>
+                            <variable formalParameter="ENABLE">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="45" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="TIMELOW">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="46" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="TIMEHIGH">
+                              <connectionPointIn>
+                                <relPosition x="0" y="2" />
+                                <connection refLocalId="48" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="OUT">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">functionblock</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <inVariable localId="54">
+                          <position x="2" y="52" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>lowVelocityButton</expression>
+                        </inVariable>
+                        <connector localId="53" name="">
+                          <position x="-1" y="-17" />
+                          <connectionPointIn>
+                            <connection refLocalId="54" formalParameter="lowVelocityButton" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="56">
+                          <position x="2" y="54" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>highVelocityButton</expression>
+                        </inVariable>
+                        <connector localId="55" name="">
+                          <position x="-1" y="-17" />
+                          <connectionPointIn>
+                            <connection refLocalId="56" formalParameter="highVelocityButton" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="52" executionOrderId="14" typeName="AND">
+                          <position x="21" y="51" />
+                          <inputVariables>
+                            <variable formalParameter="In1">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="53" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In2" negated="true">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="55" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="Out1">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">operator</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="51" name="">
+                          <position x="-1" y="-17" />
+                          <connectionPointIn>
+                            <connection refLocalId="52" formalParameter="" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="58">
+                          <position x="19" y="55" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>lowVelocityValue</expression>
+                        </inVariable>
+                        <connector localId="57" name="">
+                          <position x="-1" y="-17" />
+                          <connectionPointIn>
+                            <connection refLocalId="58" formalParameter="lowVelocityValue" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="50" executionOrderId="13" typeName="MOVE">
+                          <position x="34" y="50" />
+                          <inputVariables>
+                            <variable formalParameter="EN">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="51" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In2">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="57" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="ENO">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="Out2">
+                              <connectionPointOut>
+                                <relPosition x="0" y="1" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">operator</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="60" name="">
+                          <position x="-1" y="-17" />
+                          <connectionPointIn>
+                            <connection refLocalId="50" formalParameter="" />
+                          </connectionPointIn>
+                        </connector>
+                        <outVariable localId="59" executionOrderId="15">
+                          <position x="42" y="53" />
+                          <connectionPointIn>
+                            <relPosition x="0" y="0" />
+                            <connection refLocalId="60" />
+                          </connectionPointIn>
+                          <expression>machineVelocity</expression>
+                        </outVariable>
+                        <inVariable localId="61">
+                          <position x="2" y="29" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>stopButton</expression>
+                        </inVariable>
+                        <connector localId="63" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="61" formalParameter="stopButton" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="65">
+                          <position x="2" y="31" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>emergencyOk</expression>
+                        </inVariable>
+                        <connector localId="64" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="65" formalParameter="emergencyOk" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="67">
+                          <position x="2" y="33" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>safetyBarrierClosed</expression>
+                        </inVariable>
+                        <connector localId="66" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="67" formalParameter="safetyBarrierClosed" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="69">
+                          <position x="2" y="35" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>machineReady</expression>
+                        </inVariable>
+                        <connector localId="68" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="69" formalParameter="machineReady" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="62" executionOrderId="16" typeName="OR">
+                          <position x="21" y="30" />
+                          <inputVariables>
+                            <variable formalParameter="In1">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="63" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In2" negated="true">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="64" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In3" negated="true">
+                              <connectionPointIn>
+                                <relPosition x="0" y="2" />
+                                <connection refLocalId="66" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In4" negated="true">
+                              <connectionPointIn>
+                                <relPosition x="0" y="3" />
+                                <connection refLocalId="68" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="Out1">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">operator</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="71" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="62" formalParameter="" />
+                          </connectionPointIn>
+                        </connector>
+                        <outVariable localId="70" executionOrderId="17" storage="reset">
+                          <position x="42" y="31" />
+                          <connectionPointIn>
+                            <relPosition x="0" y="0" />
+                            <connection refLocalId="71" />
+                          </connectionPointIn>
+                          <expression>machineRunning</expression>
+                        </outVariable>
+                        <inVariable localId="76">
+                          <position x="2" y="41" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>highVelocityButton</expression>
+                        </inVariable>
+                        <connector localId="75" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="76" formalParameter="highVelocityButton" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="78">
+                          <position x="2" y="43" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>lowVelocityButton</expression>
+                        </inVariable>
+                        <connector localId="77" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="78" formalParameter="lowVelocityButton" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="74" executionOrderId="20" typeName="AND">
+                          <position x="21" y="40" />
+                          <inputVariables>
+                            <variable formalParameter="In1">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="75" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In2" negated="true">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="77" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="Out1">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">operator</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="73" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="74" formalParameter="" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="80">
+                          <position x="19" y="44" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>highVelocityValue</expression>
+                        </inVariable>
+                        <connector localId="79" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="80" formalParameter="highVelocityValue" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="72" executionOrderId="18" typeName="MOVE">
+                          <position x="34" y="39" />
+                          <inputVariables>
+                            <variable formalParameter="EN">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="73" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="In2">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="79" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="ENO">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="Out2">
+                              <connectionPointOut>
+                                <relPosition x="0" y="1" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">operator</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="82" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="72" formalParameter="" />
+                          </connectionPointIn>
+                        </connector>
+                        <outVariable localId="81" executionOrderId="19">
+                          <position x="42" y="42" />
+                          <connectionPointIn>
+                            <relPosition x="0" y="0" />
+                            <connection refLocalId="82" />
+                          </connectionPointIn>
+                          <expression>machineVelocity</expression>
+                        </outVariable>
+                        <connector localId="84" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="44" formalParameter="OUT" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="86">
+                          <position x="16" y="69" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>machineRunning</expression>
+                        </inVariable>
+                        <connector localId="85" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="86" formalParameter="machineRunning" />
+                          </connectionPointIn>
+                        </connector>
+                        <inVariable localId="88">
+                          <position x="16" y="71" />
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                          <expression>0</expression>
+                        </inVariable>
+                        <connector localId="87" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="88" formalParameter="0" />
+                          </connectionPointIn>
+                        </connector>
+                        <block localId="83" executionOrderId="21" typeName="CTU" instanceName="pieceProductCount">
+                          <position x="33" y="62" />
+                          <inputVariables>
+                            <variable formalParameter="CU">
+                              <connectionPointIn>
+                                <relPosition x="0" y="0" />
+                                <connection refLocalId="84" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="RESET" negated="true">
+                              <connectionPointIn>
+                                <relPosition x="0" y="1" />
+                                <connection refLocalId="85" />
+                              </connectionPointIn>
+                            </variable>
+                            <variable formalParameter="PV">
+                              <connectionPointIn>
+                                <relPosition x="0" y="2" />
+                                <connection refLocalId="87" />
+                              </connectionPointIn>
+                            </variable>
+                          </inputVariables>
+                          <inOutVariables />
+                          <outputVariables>
+                            <variable formalParameter="Q">
+                              <connectionPointOut>
+                                <relPosition x="0" y="0" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                            <variable formalParameter="CV">
+                              <connectionPointOut>
+                                <relPosition x="0" y="1" />
+                                <expression />
+                              </connectionPointOut>
+                            </variable>
+                          </outputVariables>
+                          <addData>
+                            <data name="http://www.3s-software.com/plcopenxml/cfccalltype" handleUnknown="implementation">
+                              <CallType xmlns="">functionblock</CallType>
+                            </data>
+                          </addData>
+                        </block>
+                        <connector localId="90" name="">
+                          <position x="0" y="0" />
+                          <connectionPointIn>
+                            <connection refLocalId="83" formalParameter="CV" />
+                          </connectionPointIn>
+                        </connector>
+                        <outVariable localId="89" executionOrderId="22">
+                          <position x="43" y="65" />
+                          <connectionPointIn>
+                            <relPosition x="0" y="0" />
+                            <connection refLocalId="90" />
+                          </connectionPointIn>
+                          <expression>piecesNumber</expression>
+                        </outVariable>
+                      </CFC>
+                    </data>
+                  </addData>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>f8352357-0b69-47e5-9a84-1041f5a108fd</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_FBD" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="startButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stopButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="emergencyOk">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Ok</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="safetyBarrierClosed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="lowVelocityButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="highVelocityButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="lowVelocityValue">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="200" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Value</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="highVelocityValue">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1000" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Value</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineReady">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Ready</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="startTimer">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Timer</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineStartTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#2s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Start Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="pieceProductionTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#1s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Production Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="blinkPieceProduct">
+                      <type>
+                        <derived name="BLINK" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Blink Piece Product</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="pieceProductCount">
+                      <type>
+                        <derived name="CTU" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Product Count</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="piecesNumber">
+                      <type>
+                        <WORD />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pieces Number</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineRunning">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineVelocity">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Velocity</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> FBD Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <FBD>
+                    <vendorElement localId="10000000000">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">FBD Implementation Attributes</xhtml>
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbd/implementationattributes" handleUnknown="implementation">
+                          <fbdattributes xmlns="">
+                            <attribute name="BoxInputFlagsSupported" value="true" />
+                          </fbdattributes>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <inVariable localId="10000000001">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityValue</expression>
+                    </inVariable>
+                    <inVariable localId="10000000002">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>0</expression>
+                    </inVariable>
+                    <block localId="10000000003" typeName="NE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="In1">
+                          <connectionPointIn>
+                            <connection refLocalId="10000000001" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="10000000002" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Out1">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="" />
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="10000000004">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityValue</expression>
+                    </inVariable>
+                    <block localId="10000000005" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="10000000003" formalParameter="Out1" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="10000000004" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineVelocity</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="10000000006">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>TRUE</expression>
+                    </inVariable>
+                    <block localId="10000000007" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="10000000005" formalParameter="ENO" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="10000000006" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineReady</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="20000000000">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityValue</expression>
+                    </inVariable>
+                    <inVariable localId="20000000001">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>0</expression>
+                    </inVariable>
+                    <block localId="20000000002" typeName="EQ">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="In1">
+                          <connectionPointIn>
+                            <connection refLocalId="20000000000" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="20000000001" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Out1">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="" />
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="20000000003">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityValue</expression>
+                    </inVariable>
+                    <block localId="20000000004" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="20000000002" formalParameter="Out1" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="20000000003" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineVelocity</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="20000000005">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>FALSE</expression>
+                    </inVariable>
+                    <block localId="20000000006" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="20000000004" formalParameter="ENO" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="20000000005" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineReady</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="30000000000">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>machineReady</expression>
+                    </inVariable>
+                    <inVariable localId="30000000001">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>safetyBarrierClosed</expression>
+                    </inVariable>
+                    <inVariable localId="30000000002">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>emergencyOk</expression>
+                    </inVariable>
+                    <inVariable localId="30000000003">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>startButton</expression>
+                    </inVariable>
+                    <inVariable localId="30000000004" negated="true">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>stopButton</expression>
+                    </inVariable>
+                    <block localId="30000000005" typeName="AND">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="In1">
+                          <connectionPointIn>
+                            <connection refLocalId="30000000000" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="30000000001" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In3">
+                          <connectionPointIn>
+                            <connection refLocalId="30000000002" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In4">
+                          <connectionPointIn>
+                            <connection refLocalId="30000000003" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In5">
+                          <connectionPointIn>
+                            <connection refLocalId="30000000004" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Out1">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="" />
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="30000000006">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>machineStartTime</expression>
+                    </inVariable>
+                    <block localId="30000000007" typeName="TON" instanceName="startTimer">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="IN">
+                          <connectionPointIn>
+                            <connection refLocalId="30000000005" formalParameter="Out1" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="PT">
+                          <connectionPointIn>
+                            <connection refLocalId="30000000006" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Q">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="ET">
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">functionblock</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL TIME</InputParamTypes>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL TIME</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="30000000008">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>TRUE</expression>
+                    </inVariable>
+                    <block localId="30000000009" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="30000000007" formalParameter="Q" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="30000000008" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineRunning</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="40000000000">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>stopButton</expression>
+                    </inVariable>
+                    <inVariable localId="40000000001" negated="true">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>emergencyOk</expression>
+                    </inVariable>
+                    <inVariable localId="40000000002" negated="true">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>safetyBarrierClosed</expression>
+                    </inVariable>
+                    <inVariable localId="40000000003" negated="true">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>machineReady</expression>
+                    </inVariable>
+                    <block localId="40000000004" typeName="OR">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="In1">
+                          <connectionPointIn>
+                            <connection refLocalId="40000000000" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="40000000001" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In3">
+                          <connectionPointIn>
+                            <connection refLocalId="40000000002" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In4">
+                          <connectionPointIn>
+                            <connection refLocalId="40000000003" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Out1">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="" />
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="40000000005">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>FALSE</expression>
+                    </inVariable>
+                    <block localId="40000000006" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="40000000004" formalParameter="Out1" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="40000000005" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineRunning</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="50000000000">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityButton</expression>
+                    </inVariable>
+                    <inVariable localId="50000000001" negated="true">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>highVelocityButton</expression>
+                    </inVariable>
+                    <block localId="50000000002" typeName="AND">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="In1">
+                          <connectionPointIn>
+                            <connection refLocalId="50000000000" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="50000000001" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Out1">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="" />
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="50000000003">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityValue</expression>
+                    </inVariable>
+                    <block localId="50000000004" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="50000000002" formalParameter="Out1" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="50000000003" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineVelocity</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="60000000000">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>highVelocityButton</expression>
+                    </inVariable>
+                    <inVariable localId="60000000001" negated="true">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityButton</expression>
+                    </inVariable>
+                    <block localId="60000000002" typeName="AND">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="In1">
+                          <connectionPointIn>
+                            <connection refLocalId="60000000000" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="60000000001" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Out1">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="" />
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="60000000003">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>highVelocityValue</expression>
+                    </inVariable>
+                    <block localId="60000000004" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="60000000002" formalParameter="Out1" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="60000000003" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineVelocity</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="70000000000">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>machineRunning</expression>
+                    </inVariable>
+                    <inVariable localId="70000000001">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>pieceProductiontime/2</expression>
+                    </inVariable>
+                    <inVariable localId="70000000002">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>pieceProductiontime/2</expression>
+                    </inVariable>
+                    <block localId="70000000003" typeName="BLINK" instanceName="blinkPieceProduct">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="ENABLE">
+                          <connectionPointIn>
+                            <connection refLocalId="70000000000" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="TIMELOW">
+                          <connectionPointIn>
+                            <connection refLocalId="70000000001" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="TIMEHIGH">
+                          <connectionPointIn>
+                            <connection refLocalId="70000000002" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="OUT">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">functionblock</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL TIME TIME</InputParamTypes>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="70000000004" negated="true">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>machineRunning</expression>
+                    </inVariable>
+                    <inVariable localId="70000000005">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>0</expression>
+                    </inVariable>
+                    <block localId="70000000006" typeName="CTU" instanceName="pieceProductCount">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="CU">
+                          <connectionPointIn>
+                            <connection refLocalId="70000000003" formalParameter="OUT" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="RESET">
+                          <connectionPointIn>
+                            <connection refLocalId="70000000004" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="PV">
+                          <connectionPointIn>
+                            <connection refLocalId="70000000005" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Q">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="CV">
+                          <connectionPointOut>
+                            <expression>piecesNumber</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">functionblock</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL BOOL WORD</InputParamTypes>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                          <OutputParamTypes xmlns="">BOOL WORD</OutputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                  </FBD>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>e22904ec-62dc-4384-9bde-b10254a80450</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_LD" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="startButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stopButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="emergencyOk">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Ok</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="safetyBarrierClosed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="lowVelocityButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="highVelocityButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="lowVelocityValue">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="200" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Value</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="highVelocityValue">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1000" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Value</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineReady">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Ready</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="startTimer">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Timer</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineStartTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#2s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Start Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="pieceProductionTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#1s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Production Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="blinkPieceProduct">
+                      <type>
+                        <derived name="BLINK" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Blink Piece Product</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="pieceProductCount">
+                      <type>
+                        <derived name="CTU" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Product Count</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="piecesNumber">
+                      <type>
+                        <WORD />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pieces Number</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineRunning">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineVelocity">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Velocity</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> LD Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <LD>
+                    <!--ObjectVersion: LD1-->
+                    <leftPowerRail localId="0">
+                      <position x="0" y="0" />
+                      <connectionPointOut formalParameter="none" />
+                    </leftPowerRail>
+                    <comment localId="1" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="2">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <inVariable localId="5">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityValue</expression>
+                    </inVariable>
+                    <inVariable localId="6">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>0</expression>
+                    </inVariable>
+                    <block localId="4" typeName="NE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="0" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="5" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In3">
+                          <connectionPointIn>
+                            <connection refLocalId="6" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Out1">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="7">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityValue</expression>
+                    </inVariable>
+                    <block localId="3" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="4" formalParameter="Out1" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="7" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineVelocity</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <coil localId="8" negated="false" storage="set">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="3" formalParameter="ENO" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>machineReady</variable>
+                    </coil>
+                    <comment localId="9" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="10">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <inVariable localId="13">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityValue</expression>
+                    </inVariable>
+                    <inVariable localId="14">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>0</expression>
+                    </inVariable>
+                    <block localId="12" typeName="EQ">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="0" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="13" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In3">
+                          <connectionPointIn>
+                            <connection refLocalId="14" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Out1">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <inVariable localId="15">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityValue</expression>
+                    </inVariable>
+                    <block localId="11" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="12" formalParameter="Out1" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="15" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineVelocity</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <coil localId="16" negated="false" storage="reset">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="11" formalParameter="ENO" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>machineReady</variable>
+                    </coil>
+                    <comment localId="17" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="18">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <contact localId="20" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>machineReady</variable>
+                    </contact>
+                    <contact localId="21" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="20" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>safetyBarrierClosed</variable>
+                    </contact>
+                    <contact localId="22" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="21" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>emergencyOk</variable>
+                    </contact>
+                    <contact localId="23" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="22" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>startButton</variable>
+                    </contact>
+                    <contact localId="24" negated="true" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="23" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>stopButton</variable>
+                    </contact>
+                    <inVariable localId="25">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>machineStartTime</expression>
+                    </inVariable>
+                    <block localId="19" typeName="TON" instanceName="startTimer">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="IN">
+                          <connectionPointIn>
+                            <connection refLocalId="24" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="PT">
+                          <connectionPointIn>
+                            <connection refLocalId="25" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Q">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="ET">
+                          <connectionPointOut>
+                            <expression />
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">functionblock</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL TIME</InputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <coil localId="26" negated="false" storage="set">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="19" formalParameter="Q" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>machineRunning</variable>
+                    </coil>
+                    <comment localId="27" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="28">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <contact localId="29" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>stopButton</variable>
+                    </contact>
+                    <contact localId="30" negated="true" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>emergencyOk</variable>
+                    </contact>
+                    <contact localId="31" negated="true" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>safetyBarrierClosed</variable>
+                    </contact>
+                    <contact localId="32" negated="true" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>machineReady</variable>
+                    </contact>
+                    <coil localId="33" negated="false" storage="reset">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="29" />
+                        <connection refLocalId="30" />
+                        <connection refLocalId="31" />
+                        <connection refLocalId="32" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>machineRunning</variable>
+                    </coil>
+                    <comment localId="34" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="35">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <contact localId="37" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>lowVelocityButton</variable>
+                    </contact>
+                    <contact localId="38" negated="true" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="37" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>highVelocityButton</variable>
+                    </contact>
+                    <inVariable localId="39">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>lowVelocityValue</expression>
+                    </inVariable>
+                    <block localId="36" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="38" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="39" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineVelocity</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <comment localId="40" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="41">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <contact localId="43" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>highVelocityButton</variable>
+                    </contact>
+                    <contact localId="44" negated="true" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="43" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>lowVelocityButton</variable>
+                    </contact>
+                    <inVariable localId="45">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>highVelocityValue</expression>
+                    </inVariable>
+                    <block localId="42" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="44" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="45" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>machineVelocity</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <comment localId="46" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="47">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <contact localId="50" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>machineRunning</variable>
+                    </contact>
+                    <inVariable localId="51">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>pieceProductiontime/2</expression>
+                    </inVariable>
+                    <inVariable localId="52">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>pieceProductiontime/2</expression>
+                    </inVariable>
+                    <block localId="49" typeName="BLINK" instanceName="blinkPieceProduct">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="ENABLE">
+                          <connectionPointIn>
+                            <connection refLocalId="50" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="TIMELOW">
+                          <connectionPointIn>
+                            <connection refLocalId="51" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="TIMEHIGH">
+                          <connectionPointIn>
+                            <connection refLocalId="52" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="OUT">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">functionblock</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL TIME TIME</InputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <contact localId="53" negated="true" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>machineRunning</variable>
+                    </contact>
+                    <inVariable localId="54">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>0</expression>
+                    </inVariable>
+                    <block localId="48" typeName="CTU" instanceName="pieceProductCount">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="CU">
+                          <connectionPointIn>
+                            <connection refLocalId="49" formalParameter="OUT" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="RESET">
+                          <connectionPointIn>
+                            <connection refLocalId="53" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="PV">
+                          <connectionPointIn>
+                            <connection refLocalId="54" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Q">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="CV">
+                          <connectionPointOut>
+                            <expression>piecesNumber</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">functionblock</CallType>
+                        </data>
+                        <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                          <InputParamTypes xmlns="">BOOL BOOL WORD</InputParamTypes>
+                        </data>
+                      </addData>
+                    </block>
+                    <rightPowerRail localId="2147483646">
+                      <position x="0" y="0" />
+                      <connectionPointIn />
+                    </rightPowerRail>
+                  </LD>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>444cbc6c-c426-49f2-9482-c253f9d447f6</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_ST" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="startButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="stopButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="emergencyOk">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency Ok</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="safetyBarrierClosed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Safety Barrier Closed</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="lowVelocityButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="highVelocityButton">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Button</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="lowVelocityValue">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="200" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Low Velocity Value</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="highVelocityValue">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1000" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> High Velocity Value</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineReady">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Ready</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="startTimer">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Start Timer</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineStartTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#2s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Start Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="pieceProductionTime">
+                      <type>
+                        <TIME />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TIME#1s0ms" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Production Time</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="blinkPieceProduct">
+                      <type>
+                        <derived name="BLINK" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Blink Piece Product</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="pieceProductCount">
+                      <type>
+                        <derived name="CTU" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Piece Product Count</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="piecesNumber">
+                      <type>
+                        <WORD />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pieces Number</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineRunning">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Running</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="machineVelocity">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Machine Velocity</xhtml>
+                      </documentation>
+                    </variable>
+                  </localVars>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> ST Program</xhtml>
+                  </documentation>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// Inıtialization Procedure
+
+IF lowVelocityValue &lt;&gt; 0 THEN
+	
+	machineVelocity:=lowVelocityValue;
+	machineReady:=TRUE;
+	
+ELSIF lowVelocityValue = 0 THEN
+	
+	machineVelocity:=lowVelocityValue;
+	machineReady:=FALSE;
+	
+END_IF
+
+// Machine Activation Condition
+
+startTimer(
+	IN:=machineReady AND safetyBarrierClosed AND emergencyOk AND startButton AND NOT stopButton,
+	PT:=machineStartTime);
+
+IF startTimer.Q THEN
+	
+	machineRunning:=TRUE;
+
+// Machine Deactivation Condition
+	
+ELSIF stopButton OR NOT emergencyOk OR NOT safetyBarrierClosed OR NOT machineReady THEN
+	
+	machineRunning:=FALSE;
+	
+END_IF
+
+// Machine Velocity Management
+
+IF highVelocityButton AND NOT lowVelocityButton THEN
+	
+	machineVelocity:=lowVelocityValue;
+	
+ELSIF lowVelocityButton AND NOT highVelocityButton THEN
+	
+	machineVelocity:=highVelocityValue;
+	
+END_IF
+
+// Piece Counting
+
+pieceProductCount(
+	CU:=blinkPieceProduct.OUT,
+	PV:=0,
+	RESET:=NOT machineRunning,
+	CV=&gt;piecesNumber);
+blinkPieceProduct(
+	ENABLE:=machineRunning,
+	TIMELOW:=pieceProductiontime/2,
+	TIMEHIGH:=pieceProductiontime/2);
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>9b48416e-300a-4ec3-aa35-65c01dc60602</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+                <Library Name="#Standard" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="Standard, * (System)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="#Util" Namespace="Util" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="Util, * (System)" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Util" Redirection="Util, 3.5.21.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>e0398da0-ed67-4e7e-8bd5-4cf0ef329ad8</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>bf254cc7-fb98-434c-a96b-f98104d0f066</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4097</Type>
+                  <Id>0000 000a</Id>
+                  <Version>3.5.21.0</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>c0a6606a-678e-41d4-883a-77f72a88c51d</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="Device" ObjectId="c0a6606a-678e-41d4-883a-77f72a88c51d">
+          <Object Name="Application" ObjectId="bf254cc7-fb98-434c-a96b-f98104d0f066">
+            <Object Name="Library Manager" ObjectId="e0398da0-ed67-4e7e-8bd5-4cf0ef329ad8" />
+            <Object Name="MainTask" ObjectId="cb6b2d33-bd59-4802-a78a-639e2a6ff5a7" />
+            <Folder Name="Programs">
+              <Object Name="PRG_CFC" ObjectId="f8352357-0b69-47e5-9a84-1041f5a108fd" />
+              <Object Name="PRG_FBD" ObjectId="e22904ec-62dc-4384-9bde-b10254a80450" />
+              <Object Name="PRG_LD" ObjectId="444cbc6c-c426-49f2-9482-c253f9d447f6" />
+              <Object Name="PRG_ST" ObjectId="9b48416e-300a-4ec3-aa35-65c01dc60602" />
+            </Folder>
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
