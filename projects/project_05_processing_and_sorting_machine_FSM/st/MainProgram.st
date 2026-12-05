@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 05
 * Brief		: Main Program Program
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -23,6 +23,8 @@ VAR
 	
 END_VAR
 
+
+// --- Main Logic ---
 
 CASE state OF
 	
@@ -217,7 +219,7 @@ CASE state OF
 			
 		END_IF
 		
-	110:	// Move Product Forward with Air Actuation
+	110:	// Move Product Forward With Air Actuation
 		
 		AirActuation := TRUE;
 		IF ProductOnTableEntry THEN
@@ -272,7 +274,7 @@ CASE state OF
 		
 	1000:	// Stop State
 		
-		// Product in Feed
+		// Product In Feed
 		ProductsInFeedEnable := FALSE;
 		
 		// Pistons
@@ -328,34 +330,38 @@ CASE state OF
 			
 		END_IF
 		
-		IF PistonStartPositionSensor AND LeverLeftPositionSensor AND ElevatorBottomSensor AND
-			DrillTopSensor AND TablePickupPositionSensor THEN
+		IF	PistonStartPositionSensor AND LeverLeftPositionSensor AND ElevatorBottomSensor	AND
+			DrillTopSensor AND TablePickupPositionSensor									THEN
 			
 			State := 0;
 			
 		END_IF
 	
+ELSE
+	
+	// No Action for Other Values
+	
 END_CASE
 
-IF State <> 0 AND StopButton THEN
+IF State <> UINT#0 AND StopButton THEN
 	
 	State := 1000;
 	
 END_IF
 
-IF State <> 0 AND EmergencyButton THEN
+IF State <> UINT#0 AND EmergencyButton THEN
 	
 	State := 0;
 	
 END_IF
 
-IF State <> 0 AND State <> 500 AND State <> 1000 AND HoldButton THEN
+IF State <> UINT#0 AND State <> UINT#500 AND State <> UINT#1000 AND HoldButton THEN
 	
 	xHoldRequest := TRUE;
 	
 END_IF
 
-IF State <> 80 AND State <> 90 AND State <> 110 AND State <> 120 AND State <> 500 AND xHoldRequest THEN
+IF State <> UINT#80 AND State <> UINT#90 AND State <> UINT#110 AND State <> UINT#120 AND State <> UINT#500 AND xHoldRequest THEN
 	
 	xHoldRequest := FALSE;
 	uiHoldState := State;
@@ -363,4 +369,4 @@ IF State <> 80 AND State <> 90 AND State <> 110 AND State <> 120 AND State <> 50
 	
 END_IF
 
-tonGenericTimer(ET=> );
+tonGenericTimer();

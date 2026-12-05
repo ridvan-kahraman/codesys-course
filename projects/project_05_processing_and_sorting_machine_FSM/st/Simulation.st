@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 05
 * Brief		: Simulation Program
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -152,7 +152,7 @@ VAR CONSTANT
 END_VAR
 
 
-// Actuator Forces
+// --- Actuator Forces ---
 
 IF MovePistonForwardForceTRUE THEN
 	
@@ -264,7 +264,9 @@ ELSIF TableGripperForceFALSE THEN
 	
 END_IF
 
-// Sensors Mapping
+
+
+// --- Sensors Mapping ---
 
 PistonStartPositionSensor := lrPistonPosition <= c_lrPistonLowerLimit;
 ProductOnPistonStartSensor := lrProductOnPistonPosition <= c_lrPistonLowerLimit AND xProductOnPiston;
@@ -276,7 +278,9 @@ ElevatorTopSensor := lrElevatorPosition >= c_lrElevatorUpperLimit;
 DrillTopSensor := lrDrillingPosition <= c_lrDrillingLowerLimit;
 DrillBottomSensor := lrDrillingPosition >= c_lrDrillingUpperLimit;
 
-// Actuators Mapping
+
+
+// --- Actuators Mapping ---
 
 xPistonForward := g_xMovePistonForward;
 xPistonBackward := NOT g_xMovePistonForward;
@@ -303,7 +307,9 @@ IF StartButton AND NOT ProductsInfeedEnable THEN
 	
 END_IF
 
-// New Product
+
+
+// --- New Product ---
 
 tonNewProduct(IN:= lrPistonPosition <= c_lrPistonLowerLimit AND NOT xProductOnPiston AND ProductsInfeedEnable, PT:= tNewProduct, Q=> xNewProduct);
 
@@ -311,11 +317,13 @@ IF xNewProduct AND lrPistonPosition <= c_lrPistonLowerLimit AND NOT xProductOnPi
 	
 	xProductOnPiston := TRUE;
 	lrProductOnPistonPosition := 0;
-	xProductOnPistonColor := (GetDateTime()/1000*GetDateTime()/100*GetDateTime()/10) MOD 2 = 0;
+	xProductOnPistonColor := (GetDateTime()/ULINT#1000*GetDateTime()/ULINT#100*GetDateTime()/ULINT#10) MOD ULINT#2 = ULINT#0;
 	
 END_IF
 
-// Piston Movement
+
+
+// --- Piston Movement ---
 
 IF xPistonForward AND lrPistonPosition < c_lrPistonUpperLimit THEN
 	
@@ -333,7 +341,9 @@ IF xPistonBackward AND lrPistonPosition > c_lrPistonLowerLimit THEN
 	
 END_IF
 
-// Piston To Lever Transition
+
+
+// --- Piston To Lever Transition ---
 
 IF xProductOnPiston AND NOT xProductOnLever AND lrProductOnPistonPosition = c_lrPistonUpperLimit AND lrLeverPosition = c_lrLeverLowerLimit AND xLeverGripper THEN
 	
@@ -343,7 +353,9 @@ IF xProductOnPiston AND NOT xProductOnLever AND lrProductOnPistonPosition = c_lr
 	
 END_IF
 
-// Lever Movement
+
+
+// --- Lever Movement ---
 
 IF xLeverForward AND lrLeverPosition < c_lrLeverUpperLimit THEN
 	
@@ -355,9 +367,11 @@ ELSIF xLeverBackward AND lrLeverPosition > c_lrLeverLowerLimit THEN
 	
 END_IF
 
-// Lever to Elevator Transition
 
-IF xProductOnLever AND NOT xProductOnElevator AND lrLeverPosition >= c_lrLeverUpperLimit-2 AND lrElevatorPosition = c_lrElevatorLowerLimit AND NOT xLeverGripper THEN
+
+// --- Lever to Elevator Transition ---
+
+IF xProductOnLever AND NOT xProductOnElevator AND lrLeverPosition >= c_lrLeverUpperLimit-LREAL#2.0 AND lrElevatorPosition = c_lrElevatorLowerLimit AND NOT xLeverGripper THEN
 	
 	xProductOnLever := FALSE;
 	xProductOnElevator := TRUE;
@@ -369,7 +383,9 @@ ELSIF xProductOnLever AND NOT xLeverGripper THEN
 	
 END_IF
 
-// Elevator Movement
+
+
+// --- Elevator Movement ---
 
 IF xElevatorForward AND lrElevatorPosition < c_lrElevatorUpperLimit AND lrLeverPosition <= c_lrLeverObstructionPosition THEN
 	
@@ -381,9 +397,11 @@ ELSIF xElevatorBackward AND lrElevatorPosition > c_lrElevatorLowerLimit AND lrLe
 	
 END_IF
 
-// Elevator To Air Transition
 
-IF xProductOnElevator AND NOT xProductOnAir AND lrElevatorPosition >= c_lrElevatorUpperLimit-2 AND lrAirPosition = c_lrAirLowerLimit THEN
+
+// --- Elevator To Air Transition ---
+
+IF xProductOnElevator AND NOT xProductOnAir AND lrElevatorPosition >= c_lrElevatorUpperLimit-LREAL#2.0 AND lrAirPosition = c_lrAirLowerLimit THEN
 	
 	xProductOnElevator := FALSE;
 	xProductOnAir := TRUE;
@@ -405,26 +423,32 @@ IF xDrillingBackward AND lrDrillingPosition > c_lrDrillingLowerLimit THEN
 	
 END_IF
 
-// Drilling Simulation
 
-tonDrill(IN:= lrDrillingPosition >= c_lrDrillingUpperLimit AND xDrillingActuator AND xProductOnAir, PT:= tDrill, ET=> );
+
+// --- Drilling Simulation ---
+
+tonDrill(IN:= lrDrillingPosition >= c_lrDrillingUpperLimit AND xDrillingActuator AND xProductOnAir, PT:= tDrill);
 IF tonDrill.Q THEN
 	
 	xProductOnAirDrilled := TRUE;
 	
 END_IF
 
-// Air Movement
+
+
+// --- Air Movement ---
 
 IF xAirForward AND lrProductOnAirPosition < c_lrAirUpperLimit THEN
 	
-	lrProductOnAirPosition := lrProductOnAirPosition + 1;
+	lrProductOnAirPosition := lrProductOnAirPosition + LREAL#1.0;
 	
 END_IF
 
-// Air to Table Transition
 
-IF xProductOnAir AND NOT xProductOnTable AND lrProductOnAirPosition >= c_lrAirUpperLimit -2 AND (lrTablePosition <= 5 OR lrTablePosition >= 355) AND xTableGripper THEN
+
+// --- Air to Table Transition ---
+
+IF xProductOnAir AND NOT xProductOnTable AND lrProductOnAirPosition >= c_lrAirUpperLimit -LREAL#2.0 AND (lrTablePosition <= LREAL#5.0 OR lrTablePosition >= LREAL#355.0) AND xTableGripper THEN
 	
 	xProductOnTable := TRUE;
 	xProductOnAir := FALSE;
@@ -434,18 +458,20 @@ IF xProductOnAir AND NOT xProductOnTable AND lrProductOnAirPosition >= c_lrAirUp
 	
 END_IF
 
-// Table Movement
+
+
+// --- Table Movement ---
 
 IF xTableForward THEN
 	
 	lrTablePosition := lrTablePosition + c_lrTableIncrement;
-	IF lrTablePosition > 360 THEN
+	IF lrTablePosition > LREAL#360.0 THEN
 		
-		lrTablePosition := lrTablePosition - 360;
+		lrTablePosition := lrTablePosition - LREAL#360.0;
 		
-	ELSIF lrTablePosition < 0 THEN
+	ELSIF lrTablePosition < LREAL#0.0 THEN
 		
-		lrTablePosition := lrTablePosition + 360;
+		lrTablePosition := lrTablePosition + LREAL#360.0;
 		
 	END_IF
 	
@@ -460,12 +486,12 @@ END_IF
 
 ProductOnDrillingStation := xProductOnAir AND lrProductOnAirPosition <= c_lrAirLowerLimit;
 ProductOnElevator := xProductOnElevator;
-ProductOnTableEntry := (xProductOnAir AND (lrProductOnAirPosition >= c_lrAirUpperLimit -1)) OR (xProductOnTable AND (lrTablePosition <= 4 OR lrTablePosition >= 356));
-TablePickupPositionSensor := lrTablePosition <= 1 OR lrTablePosition >= 359;
-TableBlueDropPositionSensor := lrTablePosition >= 118 AND lrTablePosition <= 122;
-TableRedDropPositionSensor := lrTablePosition >= 238 AND lrTablePosition <= 242;
+ProductOnTableEntry := (xProductOnAir AND (lrProductOnAirPosition >= c_lrAirUpperLimit -LREAL#1.0)) OR (xProductOnTable AND (lrTablePosition <= LREAL#4.0 OR lrTablePosition >= LREAL#356.0));
+TablePickupPositionSensor := lrTablePosition <= LREAL#1.0 OR lrTablePosition >= LREAL#359.0;
+TableBlueDropPositionSensor := lrTablePosition >= LREAL#118.0 AND lrTablePosition <= LREAL#122.0;
+TableRedDropPositionSensor := lrTablePosition >= LREAL#238.0 AND lrTablePosition <= LREAL#242.0;
 
-IF (xProductOnAir AND lrProductOnAirPosition >= c_lrAirUpperLimit-4) THEN
+IF (xProductOnAir AND lrProductOnAirPosition >= c_lrAirUpperLimit-LREAL#4.0) THEN
 	
 	g_xColorSensor := xProductOnAirColor;
 	
@@ -492,7 +518,9 @@ IF xClearProducts THEN
 	
 END_IF
 
-// Sensor Forces
+
+
+// --- Sensor Forces ---
 
 IF PistonStartPositionSensorForceTRUE THEN
 	
