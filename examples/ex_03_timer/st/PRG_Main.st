@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 03
 * Brief		: On-Delay Timer (TON) Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -22,7 +22,7 @@ VAR
 END_VAR
 
 
-// Motor Starts 10 s After The Start Button Is Pressed
+// --- Motor Starts 10 s After The Start Button Is Pressed ---
 
 tonMotorDelay(IN := xStart, PT := T#10S);
 tElapsedTime := tonMotorDelay.ET;

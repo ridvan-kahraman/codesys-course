@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 11
 * Brief		: WHILE DO Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -23,19 +23,19 @@ VAR
 END_VAR
 
 
-// Increase Or Decrease The Value In Steps Of 10 Within 0..100
+// --- Increase Or Decrease The Value In Steps Of 10 Within 0..100 ---
 
-WHILE xIncrease AND xIncreaseButton AND iValue < 100 DO
+WHILE xIncrease AND xIncreaseButton AND iValue < INT#100 DO
 	
-	iValue := iValue + 10;
+	iValue := iValue + INT#10;
 	xIncreaseButton := FALSE;
 	EXIT;
 	
 END_WHILE
 
-WHILE xDecrease AND xDecreaseButton AND iValue > 0 DO
+WHILE xDecrease AND xDecreaseButton AND iValue > INT#0 DO
 	
-	iValue := iValue - 10;
+	iValue := iValue - INT#10;
 	xDecreaseButton := FALSE;
 	EXIT;
 	

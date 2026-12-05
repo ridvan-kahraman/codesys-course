@@ -111,17 +111,17 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Average Of The Array Values
+// --- Average Of The Array Values ---
 
 rAverage := 0;
 
-FOR iIndex := 0 TO 4 DO
+FOR iIndex := INT#0 TO INT#4 DO
 	
 	rAverage := rAverage + arValues[iIndex];
 	
 END_FOR
 
-rAverage := rAverage / 5;
+rAverage := rAverage / REAL#5.0;
 </xhtml>
                   </ST>
                 </body>

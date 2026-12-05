@@ -103,7 +103,7 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Motor Runs After 4 Sensor Pulses
+// --- Motor Runs After 4 Sensor Pulses ---
 
 ctuSensorCount(CU := xSensor, RESET := xReset, PV := 4);
 xMotor := ctuSensorCount.Q;

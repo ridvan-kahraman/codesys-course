@@ -89,7 +89,7 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Start Latches The Motor, Stop Or Circuit Breaker Releases It
+// --- Start Latches The Motor, Stop Or Circuit Breaker Releases It ---
 
 xMotor := (xCircuitBreaker AND xStop) AND (xStart OR xMotor);
 </xhtml>

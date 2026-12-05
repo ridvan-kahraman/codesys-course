@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 05
 * Brief		: Set and Reset Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -21,7 +21,7 @@ VAR
 END_VAR
 
 
-// Start Button Sets The Motor, Stop Button Resets It
+// --- Start Button Sets The Motor, Stop Button Resets It ---
 
 xMotor S= xStart;
 xMotor R= xStop;

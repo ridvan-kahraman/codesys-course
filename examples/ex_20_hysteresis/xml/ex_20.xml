@@ -111,9 +111,9 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Simple On/Off: Heater On At Or Below The Midpoint
+// --- Simple On/Off: Heater On At Or Below The Midpoint ---
 
-IF iCurrentTemp &lt;= (iLowTemp + iHighTemp) / 2 THEN
+IF iCurrentTemp &lt;= (iLowTemp + iHighTemp) / INT#2 THEN
 	
 	xHeaterOnOff := TRUE;
 	
@@ -123,7 +123,9 @@ ELSE
 	
 END_IF
 
-// Same Task With Hysteresis Between 23 And 27
+
+
+// --- Same Task With Hysteresis Between 23 And 27 ---
 
 fbHysteresis(IN := iCurrentTemp, HIGH := 27, LOW := 23, OUT =&gt; xHeaterHyst);
 </xhtml>

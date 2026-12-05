@@ -91,15 +91,15 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Scale The Raw Value To 0..10 V And Check The Limits
+// --- Scale The Raw Value To 0..10 V And Check The Limits ---
 
-o_rVoltage := 10 * INT_TO_REAL(i_iRawValue) / 32767;
+o_rVoltage := REAL#10.0 * INT_TO_REAL(i_iRawValue) / REAL#32767.0;
 
-IF o_rVoltage &gt; 8 THEN
+IF o_rVoltage &gt; REAL#8.0 THEN
 	
 	o_xUpLimit := TRUE;
 	
-ELSIF o_rVoltage &lt; 2 THEN
+ELSIF o_rVoltage &lt; REAL#2.0 THEN
 	
 	o_xLowLimit := TRUE;
 	
@@ -171,7 +171,7 @@ END_IF
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Read The Analog Input Through The Function Block
+// --- Read The Analog Input Through The Function Block ---
 
 fbVoltageRead(
 	i_iRawValue	:= iInput,

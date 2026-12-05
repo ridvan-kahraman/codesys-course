@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 17
 * Brief		: Global Variables Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -21,24 +21,28 @@ VAR
 END_VAR
 
 
-// Count Up Or Down (Not Below Zero) On Each Button Press
+// --- Count Up Or Down (Not Below Zero) On Each Button Press ---
 
 IF xCountUp THEN
 	
-	iNum := iNum + 1;
+	iNum := iNum + INT#1;
 	xCountUp := FALSE;
 	
-ELSIF xCountDown AND iNum > 0 THEN
+ELSIF xCountDown AND iNum > INT#0 THEN
 	
-	iNum := iNum - 1;
+	iNum := iNum - INT#1;
 	xCountDown := FALSE;
 	
 END_IF
 
-// Copy The Counter To The Global Variable
+
+
+// --- Copy The Counter To The Global Variable ---
 
 g_iNum1 := iNum;
 
-// Call The CFC Program
+
+
+// --- Call The CFC Program ---
 
 PRG_AddOffset();

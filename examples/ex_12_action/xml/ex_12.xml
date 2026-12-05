@@ -163,7 +163,7 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Turn On The Lamp Selected By iNum, All Others Off
+// --- Turn On The Lamp Selected By iNum, All Others Off ---
 
 CASE iNum OF
 	
@@ -199,7 +199,9 @@ ELSE
 	
 END_CASE
 
-// Run The Ladder Action: Start Button Drives The Motor
+
+
+// --- Run The Ladder Action: Start Button Drives The Motor ---
 
 ACT();
 </xhtml>

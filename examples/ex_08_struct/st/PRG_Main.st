@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 08
 * Brief		: Struct (DUT) Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -21,16 +21,20 @@ VAR
 END_VAR
 
 
+// --- Main Logic ---
+
 (*
 	Single Struct Variant:
 	IF stMotor1.xManualStart AND stMotor2.xManualStart THEN
 	
 		stMotor1.xAutomaticStart := TRUE;
-		
+	
 	END_IF
 *)
 
-// Motor 5 Starts Automatically When Motors 3 And 4 Are Started Manually
+
+
+// --- Motor 5 Starts Automatically When Motors 3 And 4 Are Started Manually ---
 
 IF astMotors[3].xManualStart AND astMotors[4].xManualStart THEN
 	

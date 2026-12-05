@@ -81,7 +81,7 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Start Button Sets The Motor, Stop Button Resets It
+// --- Start Button Sets The Motor, Stop Button Resets It ---
 
 xMotor S= xStart;
 xMotor R= xStop;

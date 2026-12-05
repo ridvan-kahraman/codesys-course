@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 02
 * Brief		: Exclusive OR (XOR) Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -21,7 +21,7 @@ VAR
 END_VAR
 
 
-// Motor Runs When Exactly One Button Is Pressed
+// --- Motor Runs When Exactly One Button Is Pressed ---
 
 IF (xButton1 AND NOT xButton2) OR (NOT xButton1 AND xButton2) THEN
 	
@@ -33,4 +33,6 @@ ELSE
 	
 END_IF
 
-// Same Logic In One Line: xMotor := xButton1 XOR xButton2;
+(*
+	Same Logic In One Line: xMotor := xButton1 XOR xButton2;
+*)

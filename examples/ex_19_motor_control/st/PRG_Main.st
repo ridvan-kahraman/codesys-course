@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 19
 * Brief		: Two Motor Sequence Control (Ladder)
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)

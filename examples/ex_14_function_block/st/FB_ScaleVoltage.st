@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 14
 * Brief		: Scale Raw Analog Input And Check Limits
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -27,15 +27,15 @@ VAR_OUTPUT
 END_VAR
 
 
-// Scale The Raw Value To 0..10 V And Check The Limits
+// --- Scale The Raw Value To 0..10 V And Check The Limits ---
 
-o_rVoltage := 10 * INT_TO_REAL(i_iRawValue) / 32767;
+o_rVoltage := REAL#10.0 * INT_TO_REAL(i_iRawValue) / REAL#32767.0;
 
-IF o_rVoltage > 8 THEN
+IF o_rVoltage > REAL#8.0 THEN
 	
 	o_xUpLimit := TRUE;
 	
-ELSIF o_rVoltage < 2 THEN
+ELSIF o_rVoltage < REAL#2.0 THEN
 	
 	o_xLowLimit := TRUE;
 	

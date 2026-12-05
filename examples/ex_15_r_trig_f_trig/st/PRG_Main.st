@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 15
 * Brief		: Edge Detection (R_TRIG, F_TRIG) Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -27,17 +27,21 @@ VAR
 END_VAR
 
 
-// Falling Edge Of Sensor 1
+// --- Falling Edge Of Sensor 1 ---
 
 ftSensor1(CLK := xSensor1);
 xSensor1Q := ftSensor1.Q;
 
-// Rising Edge Of Sensor 2
+
+
+// --- Rising Edge Of Sensor 2 ---
 
 rtSensor2(CLK := xSensor2);
 xSensor2Q := rtSensor2.Q;
 
-// Each Edge Latches Its Lamp
+
+
+// --- Each Edge Latches Its Lamp ---
 
 IF xSensor1Q THEN
 	
@@ -51,7 +55,9 @@ IF xSensor2Q THEN
 	
 END_IF
 
-// Reset Turns Both Lamps Off
+
+
+// --- Reset Turns Both Lamps Off ---
 
 IF xReset THEN
 	

@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 09
 * Brief		: Visualization Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -19,7 +19,7 @@ VAR
 END_VAR
 
 
-// Motor 3 Runs Automatically While Motors 1 And 2 Are Started Manually
+// --- Motor 3 Runs Automatically While Motors 1 And 2 Are Started Manually ---
 
 IF astMotors[1].xManualStart AND astMotors[2].xManualStart THEN
 	

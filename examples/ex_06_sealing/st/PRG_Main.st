@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 06
 * Brief		: Self-Holding (Sealing) Circuit Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -22,6 +22,6 @@ VAR
 END_VAR
 
 
-// Start Latches The Motor, Stop Or Circuit Breaker Releases It
+// --- Start Latches The Motor, Stop Or Circuit Breaker Releases It ---
 
 xMotor := (xCircuitBreaker AND xStop) AND (xStart OR xMotor);

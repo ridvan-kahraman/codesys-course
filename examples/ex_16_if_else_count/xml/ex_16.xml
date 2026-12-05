@@ -81,16 +81,16 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Count Up Or Down (Not Below Zero) On Each Button Press
+// --- Count Up Or Down (Not Below Zero) On Each Button Press ---
 
 IF xCountUp THEN
 	
-	iNum := iNum + 1;
+	iNum := iNum + INT#1;
 	xCountUp := FALSE;
 	
-ELSIF xCountDown AND iNum &gt; 0 THEN
+ELSIF xCountDown AND iNum &gt; INT#0 THEN
 	
-	iNum := iNum - 1;
+	iNum := iNum - INT#1;
 	xCountDown := FALSE;
 	
 END_IF

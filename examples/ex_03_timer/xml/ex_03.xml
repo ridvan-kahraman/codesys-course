@@ -89,7 +89,7 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Motor Starts 10 s After The Start Button Is Pressed
+// --- Motor Starts 10 s After The Start Button Is Pressed ---
 
 tonMotorDelay(IN := xStart, PT := T#10S);
 tElapsedTime := tonMotorDelay.ET;

@@ -92,7 +92,7 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Turn On The Lamp Selected By iNum, All Others Off
+// --- Turn On The Lamp Selected By iNum, All Others Off ---
 
 CASE iNum OF
 	

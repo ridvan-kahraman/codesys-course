@@ -129,17 +129,21 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Falling Edge Of Sensor 1
+// --- Falling Edge Of Sensor 1 ---
 
 ftSensor1(CLK := xSensor1);
 xSensor1Q := ftSensor1.Q;
 
-// Rising Edge Of Sensor 2
+
+
+// --- Rising Edge Of Sensor 2 ---
 
 rtSensor2(CLK := xSensor2);
 xSensor2Q := rtSensor2.Q;
 
-// Each Edge Latches Its Lamp
+
+
+// --- Each Edge Latches Its Lamp ---
 
 IF xSensor1Q THEN
 	
@@ -153,7 +157,9 @@ IF xSensor2Q THEN
 	
 END_IF
 
-// Reset Turns Both Lamps Off
+
+
+// --- Reset Turns Both Lamps Off ---
 
 IF xReset THEN
 	

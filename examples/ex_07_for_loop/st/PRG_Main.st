@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 07
 * Brief		: FOR Loop Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -21,14 +21,14 @@ VAR
 END_VAR
 
 
-// Average Of The Array Values
+// --- Average Of The Array Values ---
 
 rAverage := 0;
 
-FOR iIndex := 0 TO 4 DO
+FOR iIndex := INT#0 TO INT#4 DO
 	
 	rAverage := rAverage + arValues[iIndex];
 	
 END_FOR
 
-rAverage := rAverage / 5;
+rAverage := rAverage / REAL#5.0;

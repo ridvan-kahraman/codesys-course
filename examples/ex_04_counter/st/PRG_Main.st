@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 04
 * Brief		: Up Counter (CTU) Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -23,7 +23,7 @@ VAR
 END_VAR
 
 
-// Motor Runs After 4 Sensor Pulses
+// --- Motor Runs After 4 Sensor Pulses ---
 
 ctuSensorCount(CU := xSensor, RESET := xReset, PV := 4);
 xMotor := ctuSensorCount.Q;

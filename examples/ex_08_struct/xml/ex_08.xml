@@ -118,16 +118,20 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
 (*
 	Single Struct Variant:
 	IF stMotor1.xManualStart AND stMotor2.xManualStart THEN
 	
 		stMotor1.xAutomaticStart := TRUE;
-		
+	
 	END_IF
 *)
 
-// Motor 5 Starts Automatically When Motors 3 And 4 Are Started Manually
+
+
+// --- Motor 5 Starts Automatically When Motors 3 And 4 Are Started Manually ---
 
 IF astMotors[3].xManualStart AND astMotors[4].xManualStart THEN
 	

@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 14
 * Brief		: Function Block Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -23,7 +23,7 @@ VAR
 END_VAR
 
 
-// Read The Analog Input Through The Function Block
+// --- Read The Analog Input Through The Function Block ---
 
 fbVoltageRead(
 	i_iRawValue	:= iInput,

@@ -73,7 +73,7 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Motor Runs While Start Button Is Pressed
+// --- Motor Runs While Start Button Is Pressed ---
 
 IF xStart THEN
 	
@@ -85,7 +85,9 @@ ELSE
 	
 END_IF
 
-// Same Logic In One Line: xMotor := xStart;
+(*
+	Same Logic In One Line: xMotor := xStart;
+*)
 </xhtml>
                   </ST>
                 </body>

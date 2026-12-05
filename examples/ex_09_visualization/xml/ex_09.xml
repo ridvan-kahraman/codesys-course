@@ -118,7 +118,7 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Motor 3 Runs Automatically While Motors 1 And 2 Are Started Manually
+// --- Motor 3 Runs Automatically While Motors 1 And 2 Are Started Manually ---
 
 IF astMotors[1].xManualStart AND astMotors[2].xManualStart THEN
 	

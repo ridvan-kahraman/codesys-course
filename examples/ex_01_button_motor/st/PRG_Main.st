@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 01
 * Brief		: Button and Motor Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -20,7 +20,7 @@ VAR
 END_VAR
 
 
-// Motor Runs While Start Button Is Pressed
+// --- Motor Runs While Start Button Is Pressed ---
 
 IF xStart THEN
 	
@@ -32,4 +32,6 @@ ELSE
 	
 END_IF
 
-// Same Logic In One Line: xMotor := xStart;
+(*
+	Same Logic In One Line: xMotor := xStart;
+*)

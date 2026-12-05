@@ -100,19 +100,19 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Increase Or Decrease The Value In Steps Of 10 Within 0..100
+// --- Increase Or Decrease The Value In Steps Of 10 Within 0..100 ---
 
-WHILE xIncrease AND xIncreaseButton AND iValue &lt; 100 DO
+WHILE xIncrease AND xIncreaseButton AND iValue &lt; INT#100 DO
 	
-	iValue := iValue + 10;
+	iValue := iValue + INT#10;
 	xIncreaseButton := FALSE;
 	EXIT;
 	
 END_WHILE
 
-WHILE xDecrease AND xDecreaseButton AND iValue &gt; 0 DO
+WHILE xDecrease AND xDecreaseButton AND iValue &gt; INT#0 DO
 	
-	iValue := iValue - 10;
+	iValue := iValue - INT#10;
 	xDecreaseButton := FALSE;
 	EXIT;
 	

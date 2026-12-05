@@ -3,7 +3,7 @@
 * Project	: Codesys Course Example 20
 * Brief		: Hysteresis Example
 * Version	: v1.0.0
-* Date		: 2026-12-02
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -24,9 +24,9 @@ VAR
 END_VAR
 
 
-// Simple On/Off: Heater On At Or Below The Midpoint
+// --- Simple On/Off: Heater On At Or Below The Midpoint ---
 
-IF iCurrentTemp <= (iLowTemp + iHighTemp) / 2 THEN
+IF iCurrentTemp <= (iLowTemp + iHighTemp) / INT#2 THEN
 	
 	xHeaterOnOff := TRUE;
 	
@@ -36,6 +36,8 @@ ELSE
 	
 END_IF
 
-// Same Task With Hysteresis Between 23 And 27
+
+
+// --- Same Task With Hysteresis Between 23 And 27 ---
 
 fbHysteresis(IN := iCurrentTemp, HIGH := 27, LOW := 23, OUT => xHeaterHyst);
