@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 09
 * Brief		: Signal Monitor Function Block
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -33,6 +33,8 @@ VAR
 	
 END_VAR
 
+
+// --- Main Logic ---
 
 CASE (l_uiState) OF
 	
@@ -65,9 +67,15 @@ CASE (l_uiState) OF
 			
 		END_IF
 	
+ELSE
+	
+	l_uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-// Reset the Fault
+
+
+// --- Reset the Fault ---
 
 IF Reset THEN
 	

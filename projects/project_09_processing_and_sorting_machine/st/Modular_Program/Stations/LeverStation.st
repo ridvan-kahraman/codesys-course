@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 09
 * Brief		: Lever Station Program
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -38,6 +38,8 @@ VAR
 	
 END_VAR
 
+
+// --- Main Logic ---
 
 CASE uiState OF
 	
@@ -122,11 +124,17 @@ CASE uiState OF
 			
 		END_IF
 	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-// Emergency Management
 
-IF uiState <> 0 AND Emergency THEN
+
+// --- Emergency Management ---
+
+IF uiState <> UINT#0 AND Emergency THEN
 	
 	uiState := 0;
 	LeverDevice.i_xEnableGenericDevice := FALSE;
@@ -134,23 +142,27 @@ IF uiState <> 0 AND Emergency THEN
 	
 END_IF
 
-// Stop Management
 
-IF uiState <> 0 AND uiState <> 1000 AND i_xStop THEN
+
+// --- Stop Management ---
+
+IF uiState <> UINT#0 AND uiState <> UINT#1000 AND i_xStop THEN
 	
 	uiState := 1000;
 	
 END_IF
 
-// Hold Management
 
-IF uiState <> 0 AND uiState <> 500 AND uiState <> 1000 AND i_xHold THEN
+
+// --- Hold Management ---
+
+IF uiState <> UINT#0 AND uiState <> UINT#500 AND uiState <> UINT#1000 AND i_xHold THEN
 	
 	xHoldRequest := TRUE;
 	
 END_IF
 
-IF uiState <> 500 AND xHoldRequest THEN
+IF uiState <> UINT#500 AND xHoldRequest THEN
 	
 	xHoldRequest := FALSE;
 	uiHoldState := uiState;
@@ -158,17 +170,19 @@ IF uiState <> 500 AND xHoldRequest THEN
 	
 END_IF
 
-// Station State Management
 
-IF (uiState = 0)	 	THEN
+
+// --- Station State Management ---
+
+IF (uiState = UINT#0)	 	THEN
 	
 	o_eStationState := EnumStationState.NotRunning;
 	
-ELSIF (uiState = 500)	THEN
+ELSIF (uiState = UINT#500)	THEN
 	
 	o_eStationState := EnumStationState.Holding;
 	
-ELSIF (uiState = 1000) 	THEN
+ELSIF (uiState = UINT#1000) 	THEN
 	
 	o_eStationState := EnumStationState.Stopping;
 	
@@ -178,32 +192,35 @@ ELSE
 	
 END_IF
 
-// Station Fault Management
+
+
+// --- Station Fault Management ---
 
 // Product for Lever Pickup Sensor Fault
-
 fbSignalMonitor1(
-	Reset:= ResetButton);
+	Reset	:= ResetButton);
 
 SignalManagement(
-	SignalActive:= fbSignalMonitor1.o_xFault,
-	SignalName:= 'Product for Lever Pickup Sensor OR Lever Gripper Fault',
-	SignalId:= 38,
-	SignalType:= Alarm,
-	AutoReset:= FALSE,
-	Reset:= ResetButton,
-	SignalList:= GlobalSignalList);
+	SignalActive	:= fbSignalMonitor1.o_xFault,
+	SignalName		:= 'Product for Lever Pickup Sensor OR Lever Gripper Fault',
+	SignalId		:= 38,
+	SignalType		:= Alarm,
+	AutoReset		:= FALSE,
+	Reset			:= ResetButton,
+	SignalList		:= GlobalSignalList);
 
-// Product on Elevator Sensor Fault
+
+
+// --- Product on Elevator Sensor Fault ---
 
 fbSignalMonitor2(
-	Reset:= ResetButton);
+	Reset	:= ResetButton);
 
 SignalManagement(
-	SignalActive:= fbSignalMonitor2.o_xFault,
-	SignalName:= 'Product on Elevator Sensor Fault',
-	SignalId:= 39,
-	SignalType:= Alarm,
-	AutoReset:= FALSE,
-	Reset:= ResetButton,
-	SignalList:= GlobalSignalList);
+	SignalActive	:= fbSignalMonitor2.o_xFault,
+	SignalName		:= 'Product on Elevator Sensor Fault',
+	SignalId		:= 39,
+	SignalType		:= Alarm,
+	AutoReset		:= FALSE,
+	Reset			:= ResetButton,
+	SignalList		:= GlobalSignalList);

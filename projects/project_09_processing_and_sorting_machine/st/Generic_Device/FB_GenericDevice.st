@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 09
 * Brief		: Generic Device Function Block
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -49,9 +49,13 @@ VAR_OUTPUT
 END_VAR
 
 
+// --- Main Logic ---
+
 l_tonInternalTimer(Q=> l_xTimeOut);
 
-// Feedback Mapping
+
+
+// --- Feedback Mapping ---
 
 CASE (FeedbackType) OF
 	
@@ -75,9 +79,15 @@ CASE (FeedbackType) OF
 		l_xInternalDisableFeedback	:= DeviceDisabledSensor;
 		l_xInternalEnableFeedback	:= DeviceEnabledSensor;
 	
+ELSE
+	
+	// No Action for Other Values
+	
 END_CASE
 
-// Generic Device State Machine
+
+
+// --- Generic Device State Machine ---
 
 CASE (o_eDeviceState) OF
 	
@@ -116,7 +126,7 @@ CASE (o_eDeviceState) OF
 		
 	Enabling:
 		
-		// Start The Timer with The Activation Time
+		// Start The Timer With The Activation Time
 		l_tonInternalTimer.IN := TRUE;
 		l_tonInternalTimer.PT := DeviceActivationTime;
 		
@@ -156,7 +166,7 @@ CASE (o_eDeviceState) OF
 		
 	Disabling:
 		
-		// Start The Timer with The Deactivation Time
+		// Start The Timer With The Deactivation Time
 		l_tonInternalTimer.IN := TRUE;
 		l_tonInternalTimer.PT := DeviceDeactivationTime;
 		
@@ -177,6 +187,10 @@ CASE (o_eDeviceState) OF
 			
 		END_IF
 	
+ELSE
+	
+	o_eDeviceState := Off;	// Unknown State: Back to Off
+	
 END_CASE
 
 IF NOT i_xEnableGenericDevice THEN
@@ -185,7 +199,9 @@ IF NOT i_xEnableGenericDevice THEN
 	
 END_IF
 
-// Actuation Mapping
+
+
+// --- Actuation Mapping ---
 
 CASE (ActuationType) OF
 	
@@ -198,9 +214,15 @@ CASE (ActuationType) OF
 		EnableDeviceActuator	:= (o_eDeviceState = Enabling);
 		DisableDeviceActuator	:= (o_eDeviceState = Disabling);
 	
+ELSE
+	
+	// No Action for Other Values
+	
 END_CASE
 
-// Fault Detection
+
+
+// --- Fault Detection ---
 
 CASE (FeedbackType) OF
 	
@@ -210,10 +232,10 @@ CASE (FeedbackType) OF
 		
 	SingleDisableFeedback:
 		
-		IF (o_eDeviceState = Disabled AND NOT DeviceDisabledSensor) OR
-			(o_eDeviceState = Enabling AND DeviceDisabledSensor AND l_xTimeOut) OR
-			(o_eDeviceState = Enabled AND DeviceDisabledSensor) OR
-			(o_eDeviceState = Disabling AND NOT DeviceDisabledSensor AND l_xTimeOut) THEN
+		IF	(o_eDeviceState = Disabled AND NOT DeviceDisabledSensor)					OR
+			(o_eDeviceState = Enabling AND DeviceDisabledSensor AND l_xTimeOut)			OR
+			(o_eDeviceState = Enabled AND DeviceDisabledSensor)							OR
+			(o_eDeviceState = Disabling AND NOT DeviceDisabledSensor AND l_xTimeOut)	THEN
 			
 			DeviceFault := GenericFault;
 			
@@ -225,10 +247,10 @@ CASE (FeedbackType) OF
 		
 	SingleEnableFeedback:
 		
-		IF (o_eDeviceState = Disabled AND DeviceEnabledSensor) OR
-			(o_eDeviceState = Enabling AND NOT DeviceEnabledSensor AND l_xTimeOut) OR
-			(o_eDeviceState = Enabled AND NOT DeviceEnabledSensor) OR
-			(o_eDeviceState = Disabling AND DeviceEnabledSensor AND l_xTimeOut) THEN
+		IF	(o_eDeviceState = Disabled AND DeviceEnabledSensor)						OR
+			(o_eDeviceState = Enabling AND NOT DeviceEnabledSensor AND l_xTimeOut)	OR
+			(o_eDeviceState = Enabled AND NOT DeviceEnabledSensor)					OR
+			(o_eDeviceState = Disabling AND DeviceEnabledSensor AND l_xTimeOut)		THEN
 			
 			DeviceFault := GenericFault;
 			
@@ -240,22 +262,22 @@ CASE (FeedbackType) OF
 		
 	DoubleFeedback:
 		
-		IF (o_eDeviceState = Disabled AND NOT DeviceDisabledSensor AND NOT DeviceEnabledSensor) OR
-			(o_eDeviceState = Enabled AND DeviceDisabledSensor AND DeviceEnabledSensor) OR
-			(o_eDeviceState = Disabling AND NOT DeviceDisabledSensor AND NOT DeviceEnabledSensor AND l_xTimeOut) THEN
+		IF	(o_eDeviceState = Disabled AND NOT DeviceDisabledSensor AND NOT DeviceEnabledSensor)					OR
+			(o_eDeviceState = Enabled AND DeviceDisabledSensor AND DeviceEnabledSensor)								OR
+			(o_eDeviceState = Disabling AND NOT DeviceDisabledSensor AND NOT DeviceEnabledSensor AND l_xTimeOut)	THEN
 			
 			DeviceFault := DisableFeedbackFault;
 			
-		ELSIF (o_eDeviceState = Disabled AND DeviceDisabledSensor AND DeviceEnabledSensor) OR
-			(o_eDeviceState = Enabled AND NOT DeviceDisabledSensor AND NOT DeviceEnabledSensor) OR
-			(o_eDeviceState = Enabling AND NOT DeviceDisabledSensor AND NOT DeviceEnabledSensor AND l_xTimeOut) THEN
+		ELSIF	(o_eDeviceState = Disabled AND DeviceDisabledSensor AND DeviceEnabledSensor)						OR
+				(o_eDeviceState = Enabled AND NOT DeviceDisabledSensor AND NOT DeviceEnabledSensor)					OR
+				(o_eDeviceState = Enabling AND NOT DeviceDisabledSensor AND NOT DeviceEnabledSensor AND l_xTimeOut)	THEN
 			
 			DeviceFault := EnableFeedbackFault;
 			
-		ELSIF (o_eDeviceState = Disabled AND NOT DeviceDisabledSensor AND DeviceEnabledSensor) OR
-			(o_eDeviceState = Enabling AND DeviceDisabledSensor AND NOT DeviceEnabledSensor AND l_xTimeOut) OR
-			(o_eDeviceState = Enabled AND DeviceDisabledSensor AND NOT DeviceEnabledSensor) OR
-			(o_eDeviceState = Disabling AND NOT DeviceDisabledSensor AND DeviceEnabledSensor AND l_xTimeOut) THEN
+		ELSIF	(o_eDeviceState = Disabled AND NOT DeviceDisabledSensor AND DeviceEnabledSensor)					OR
+				(o_eDeviceState = Enabling AND DeviceDisabledSensor AND NOT DeviceEnabledSensor AND l_xTimeOut)		OR
+				(o_eDeviceState = Enabled AND DeviceDisabledSensor AND NOT DeviceEnabledSensor)						OR
+				(o_eDeviceState = Disabling AND NOT DeviceDisabledSensor AND DeviceEnabledSensor AND l_xTimeOut)	THEN
 			
 			DeviceFault := ActuatorFault;
 			
@@ -264,5 +286,9 @@ CASE (FeedbackType) OF
 			DeviceFault := NoFault;
 			
 		END_IF
+	
+ELSE
+	
+	// No Action for Other Values
 	
 END_CASE

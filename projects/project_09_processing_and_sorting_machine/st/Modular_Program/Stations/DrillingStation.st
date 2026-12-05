@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 09
 * Brief		: Drilling Station Program
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -39,6 +39,8 @@ VAR
 	
 END_VAR
 
+
+// --- Main Logic ---
 
 CASE (uiState) OF
 	
@@ -175,21 +177,27 @@ CASE (uiState) OF
 		
 		DrillActuationDevice.i_xEnableGenericDevice := FALSE;
 		AirActuationDevice.i_xEnableGenericDevice := FALSE;
-		IF DrillActuationDevice.o_eDeviceState = Disabled AND AirActuationDevice.o_eDeviceState = Disabled AND
-			(DrillMovementDevice.o_eDeviceState = Enabled  OR DrillMovementDevice.o_eDeviceState = Disabled) THEN
+		IF	DrillActuationDevice.o_eDeviceState = Disabled AND AirActuationDevice.o_eDeviceState = Disabled		AND
+			(DrillMovementDevice.o_eDeviceState = Enabled  OR DrillMovementDevice.o_eDeviceState = Disabled)	THEN
 			
 			uiState := 0;
 			
 		END_IF
 	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-tonDrillingTimer(ET=> );
-tonFaultTimer(PT:= T#6S, ET=> );
+tonDrillingTimer();
+tonFaultTimer(PT:= T#6S);
 
-// Emergency Management
 
-IF uiState <> 0 AND Emergency THEN
+
+// --- Emergency Management ---
+
+IF uiState <> UINT#0 AND Emergency THEN
 	
 	uiState := 0;
 	DrillMovementDevice.i_xEnableGenericDevice := FALSE;
@@ -198,24 +206,28 @@ IF uiState <> 0 AND Emergency THEN
 	
 END_IF
 
-// Stop Management
 
-IF uiState <> 0 AND uiState <> 1000 AND i_xStop THEN
+
+// --- Stop Management ---
+
+IF uiState <> UINT#0 AND uiState <> UINT#1000 AND i_xStop THEN
 	
 	uiState := 1000;
 	
 END_IF
 
-// Hold Management
 
-IF uiState <> 0 AND uiState <> 500 AND uiState <> 1000 AND i_xHold THEN
+
+// --- Hold Management ---
+
+IF uiState <> UINT#0 AND uiState <> UINT#500 AND uiState <> UINT#1000 AND i_xHold THEN
 	
 	xHoldRequest := TRUE;
 	
 END_IF
 
-IF uiState <> 500 AND uiState <> 10 AND uiState <> 30 AND uiState <> 40 AND uiState <> 50 AND uiState <> 60 AND uiState <> 70 AND
-	uiState <> 90 AND uiState <> 100 AND uiState <> 110 AND xHoldRequest THEN
+IF	uiState <> UINT#500 AND uiState <> UINT#10 AND uiState <> UINT#30 AND uiState <> UINT#40 AND uiState <> UINT#50 AND uiState <> UINT#60 AND uiState <> UINT#70	AND
+	uiState <> UINT#90 AND uiState <> UINT#100 AND uiState <> UINT#110 AND xHoldRequest																				THEN
 	
 	xHoldRequest := FALSE;
 	uiHoldState := uiState;
@@ -223,17 +235,19 @@ IF uiState <> 500 AND uiState <> 10 AND uiState <> 30 AND uiState <> 40 AND uiSt
 	
 END_IF
 
-// Station State Management
 
-IF (uiState = 0)	 	THEN
+
+// --- Station State Management ---
+
+IF (uiState = UINT#0)	 	THEN
 	
 	o_eStationState := EnumStationState.NotRunning;
 	
-ELSIF (uiState = 500)	THEN
+ELSIF (uiState = UINT#500)	THEN
 	
 	o_eStationState := EnumStationState.Holding;
 	
-ELSIF (uiState = 1000) 	THEN
+ELSIF (uiState = UINT#1000) 	THEN
 	
 	o_eStationState := EnumStationState.Stopping;
 	
@@ -243,51 +257,58 @@ ELSE
 	
 END_IF
 
-// Station Fault Management
+
+
+// --- Station Fault Management ---
 
 // Air Actuation Fault
+SignalManagement(
+	SignalActive	:= tonFaultTimer.Q AND ProductOnDrillingStation,
+	SignalName		:= 'Air Actuation Fault',
+	SignalId		:= 42,
+	SignalType		:= Alarm,
+	AutoReset		:= FALSE,
+	Reset			:= ResetButton,
+	SignalList		:= GlobalSignalList);
+
+
+
+// --- Product on Table Entry Sensor Fault ---
 
 SignalManagement(
-	SignalActive:= tonFaultTimer.Q AND ProductOnDrillingStation,
-	SignalName:= 'Air Actuation Fault',
-	SignalId:= 42,
-	SignalType:= Alarm,
-	AutoReset:= FALSE,
-	Reset:= ResetButton,
-	SignalList:= GlobalSignalList);
+	SignalActive	:= tonFaultTimer.Q AND NOT ProductOnDrillingStation,
+	SignalName		:= 'Product on Table Entry Sensor Fault',
+	SignalId		:= 43,
+	SignalType		:= Alarm,
+	AutoReset		:= FALSE,
+	Reset			:= ResetButton,
+	SignalList		:= GlobalSignalList);
 
-// Product on Table Entry Sensor Fault
 
-SignalManagement(
-	SignalActive:= tonFaultTimer.Q AND NOT ProductOnDrillingStation,
-	SignalName:= 'Product on Table Entry Sensor Fault',
-	SignalId:= 43,
-	SignalType:= Alarm,
-	AutoReset:= FALSE,
-	Reset:= ResetButton,
-	SignalList:= GlobalSignalList);
 
-// Product on Drilling Station Sensor Fault
+// --- Product on Drilling Station Sensor Fault ---
 
 fbSignalMonitor(
-	Reset:= ResetButton);
+	Reset	:= ResetButton);
 
 SignalManagement(
-	SignalActive:= fbSignalMonitor.o_xFault,
-	SignalName:= 'Product on Drilling Station Sensor Fault',
-	SignalId:= 44,
-	SignalType:= Alarm,
-	AutoReset:= FALSE,
-	Reset:= ResetButton,
-	SignalList:= GlobalSignalList);
+	SignalActive	:= fbSignalMonitor.o_xFault,
+	SignalName		:= 'Product on Drilling Station Sensor Fault',
+	SignalId		:= 44,
+	SignalType		:= Alarm,
+	AutoReset		:= FALSE,
+	Reset			:= ResetButton,
+	SignalList		:= GlobalSignalList);
 
-// Air Actuation Always On OR Product on Drilling Station Sensor Fault
+
+
+// --- Air Actuation Always On OR Product on Drilling Station Sensor Fault ---
 
 SignalManagement(
-	SignalActive:= NOT ProductOnDrillingStation AND (uiState=30 OR uiState=40 OR uiState=50 OR uiState=60 OR uiState=70 OR uiState=80),
-	SignalName:= 'Air Actuation Always On OR Product on Drilling Station Sensor Fault',
-	SignalId:= 45,
-	SignalType:= Alarm,
-	AutoReset:= FALSE,
-	Reset:= ResetButton,
-	SignalList:= GlobalSignalList);
+	SignalActive	:= NOT ProductOnDrillingStation AND (uiState=UINT#30 OR uiState=UINT#40 OR uiState=UINT#50 OR uiState=UINT#60 OR uiState=UINT#70 OR uiState=UINT#80),
+	SignalName		:= 'Air Actuation Always On OR Product on Drilling Station Sensor Fault',
+	SignalId		:= 45,
+	SignalType		:= Alarm,
+	AutoReset		:= FALSE,
+	Reset			:= ResetButton,
+	SignalList		:= GlobalSignalList);

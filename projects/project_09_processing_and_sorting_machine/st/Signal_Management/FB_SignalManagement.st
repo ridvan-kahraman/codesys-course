@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 09
 * Brief		: Signal Management Function Block
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -39,13 +39,17 @@ VAR
 END_VAR
 
 
-IF SignalId < 1 OR SignalId > c_uiMaximumNumberOfConfigurableSignals OR SignalType = None THEN
+// --- Main Logic ---
+
+IF SignalId < UINT#1 OR SignalId > c_uiMaximumNumberOfConfigurableSignals OR SignalType = None THEN
 	
 	RETURN;
 	
 END_IF
 
-// New Signal
+
+
+// --- New Signal ---
 
 IF SignalActive AND NOT l_axActiveSignals[SignalId] AND SignalList.uiNumberOfActiveSignals < c_uiMaximumNumberOfConfigurableSignals THEN
 	
@@ -55,37 +59,41 @@ IF SignalActive AND NOT l_axActiveSignals[SignalId] AND SignalList.uiNumberOfAct
 	
 	// Update Number of Signals
 	
-	SignalList.uiNumberOfActiveSignals := SignalList.uiNumberOfActiveSignals + 1;
+	SignalList.uiNumberOfActiveSignals := SignalList.uiNumberOfActiveSignals + UINT#1;
 	
 	CASE (SignalType) OF
 		
 		Alarm:
 			
-			SignalList.uiNumberOfActiveAlarms := SignalList.uiNumberOfActiveAlarms + 1;
+			SignalList.uiNumberOfActiveAlarms := SignalList.uiNumberOfActiveAlarms + UINT#1;
 			l_uiNewSignalIndex := SignalList.uiNumberOfActiveAlarms;
 			
 		Warning:
 			
-			SignalList.uiNumberOfActiveWarnings := SignalList.uiNumberOfActiveWarnings + 1;
+			SignalList.uiNumberOfActiveWarnings := SignalList.uiNumberOfActiveWarnings + UINT#1;
 			l_uiNewSignalIndex := SignalList.uiNumberOfActiveAlarms + SignalList.uiNumberOfActiveWarnings;
 			
 		Message:
 			
-			SignalList.uiNumberOfActiveMessages := SignalList.uiNumberOfActiveMessages + 1;
+			SignalList.uiNumberOfActiveMessages := SignalList.uiNumberOfActiveMessages + UINT#1;
 			l_uiNewSignalIndex := SignalList.uiNumberOfActiveSignals;
+		
+	ELSE
+		
+		// No Action for Other Values
 		
 	END_CASE
 	
 	// Reorder List After the New Signal
 	
-	FOR l_uiIndex := SignalList.uiNumberOfActiveSignals TO l_uiNewSignalIndex + 1 BY -1 DO
+	FOR l_uiIndex := SignalList.uiNumberOfActiveSignals TO l_uiNewSignalIndex + UINT#1 BY INT#-1 DO
 		
 		SignalList.ActiveSignals[l_uiIndex] := SignalList.ActiveSignals[l_uiIndex - 1];
 		l_auiSignalIndexesInList[SignalList.ActiveSignals[l_uiIndex].SignalId] := l_uiIndex;
 		
 	END_FOR
 	
-	// Add Signal to the List in the Correct Index
+	// Add Signal to the List In the Correct Index
 	
 	SignalList.ActiveSignals[l_uiNewSignalIndex].SignalName		:= SignalName;
 	SignalList.ActiveSignals[l_uiNewSignalIndex].SignalId 		:= SignalId;
@@ -96,13 +104,15 @@ IF SignalActive AND NOT l_axActiveSignals[SignalId] AND SignalList.uiNumberOfAct
 	
 END_IF
 
-// Reset Signal
+
+
+// --- Reset Signal ---
 
 IF NOT SignalActive AND l_axActiveSignals[SignalId] AND (Reset OR AutoReset) THEN
 	
 	// Reorder the List
 	
-	FOR l_uiIndex := l_auiSignalIndexesInList[SignalId] TO SignalList.uiNumberOfActiveSignals - 1 DO
+	FOR l_uiIndex := l_auiSignalIndexesInList[SignalId] TO SignalList.uiNumberOfActiveSignals - UINT#1 DO
 		
 		SignalList.ActiveSignals[l_uiIndex] := SignalList.ActiveSignals[l_uiIndex + 1];
 		l_auiSignalIndexesInList[SignalList.ActiveSignals[l_uiIndex].SignalId] := l_uiIndex;
@@ -111,28 +121,32 @@ IF NOT SignalActive AND l_axActiveSignals[SignalId] AND (Reset OR AutoReset) THE
 	
 	// Update Number of Signals
 	
-	SignalList.uiNumberOfActiveSignals := SignalList.uiNumberOfActiveSignals - 1;
+	SignalList.uiNumberOfActiveSignals := SignalList.uiNumberOfActiveSignals - UINT#1;
 	
 	CASE (SignalType) OF
 		
 		Alarm:
 			
-			SignalList.uiNumberOfActiveAlarms := SignalList.uiNumberOfActiveAlarms - 1;
+			SignalList.uiNumberOfActiveAlarms := SignalList.uiNumberOfActiveAlarms - UINT#1;
 			l_uiNewSignalIndex := SignalList.uiNumberOfActiveAlarms;
 			
 		Warning:
 			
-			SignalList.uiNumberOfActiveWarnings := SignalList.uiNumberOfActiveWarnings - 1;
+			SignalList.uiNumberOfActiveWarnings := SignalList.uiNumberOfActiveWarnings - UINT#1;
 			l_uiNewSignalIndex := SignalList.uiNumberOfActiveAlarms + SignalList.uiNumberOfActiveWarnings;
 			
 		Message:
 			
-			SignalList.uiNumberOfActiveMessages := SignalList.uiNumberOfActiveMessages - 1;
+			SignalList.uiNumberOfActiveMessages := SignalList.uiNumberOfActiveMessages - UINT#1;
 			l_uiNewSignalIndex := SignalList.uiNumberOfActiveSignals;
+		
+	ELSE
+		
+		// No Action for Other Values
 		
 	END_CASE
 	
-	// Reset Last Signal in the List
+	// Reset Last Signal In the List
 	
 	SignalList.ActiveSignals[Signallist.uiNumberOfActiveSignals + 1].SignalName	:= '';
 	SignalList.ActiveSignals[Signallist.uiNumberOfActiveSignals + 1].SignalId		:= 0;
@@ -146,6 +160,6 @@ IF NOT SignalActive AND l_axActiveSignals[SignalId] AND (Reset OR AutoReset) THE
 	
 END_IF
 
-SignalList.AlarmsActive := Signallist.uiNumberOfActiveAlarms > 0;
-SignalList.xWarningsActive := Signallist.uiNumberOfActiveWarnings > 0;
-SignalList.xMessagesActive := Signallist.uiNumberOfActiveMessages > 0;
+SignalList.AlarmsActive := Signallist.uiNumberOfActiveAlarms > UINT#0;
+SignalList.xWarningsActive := Signallist.uiNumberOfActiveWarnings > UINT#0;
+SignalList.xMessagesActive := Signallist.uiNumberOfActiveMessages > UINT#0;
