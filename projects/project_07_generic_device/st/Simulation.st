@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 07
 * Brief		: Simulation Program
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -82,6 +82,8 @@ VAR CONSTANT
 	
 END_VAR
 
+
+// --- Main Logic ---
 
 IF Piston1CmdForceTRUE 			THEN
 	
@@ -183,7 +185,9 @@ ELSIF Piston7CmdBackwardForceFALSE 	THEN
 	
 END_IF
 
-// Piston 1 Actuation
+
+
+// --- Piston 1 Actuation ---
 
 IF Piston1Cmd AND alrPistonPosition[1] <= c_lrPistonUpperLimit THEN
 	
@@ -195,7 +199,9 @@ ELSIF NOT Piston1Cmd AND alrPistonPosition[1] >= c_lrPistonLowerLimit THEN
 	
 END_IF
 
-// Piston 2 Actuation
+
+
+// --- Piston 2 Actuation ---
 
 IF Piston2Cmd AND alrPistonPosition[2] <= c_lrPistonUpperLimit THEN
 	
@@ -207,7 +213,9 @@ ELSIF NOT Piston2Cmd AND alrPistonPosition[2] >= c_lrPistonLowerLimit THEN
 	
 END_IF
 
-// Piston 3 Actuation
+
+
+// --- Piston 3 Actuation ---
 
 IF Piston3Cmd AND alrPistonPosition[3] <= c_lrPistonUpperLimit THEN
 	
@@ -219,7 +227,9 @@ ELSIF NOT Piston3Cmd AND alrPistonPosition[3] >= c_lrPistonLowerLimit THEN
 	
 END_IF
 
-// Piston 4 Actuation
+
+
+// --- Piston 4 Actuation ---
 
 IF Piston4Cmd AND alrPistonPosition[4] <= c_lrPistonUpperLimit THEN
 	
@@ -231,7 +241,9 @@ ELSIF NOT Piston4Cmd AND alrPistonPosition[4] >= c_lrPistonLowerLimit THEN
 	
 END_IF
 
-// Piston 5 Actuation
+
+
+// --- Piston 5 Actuation ---
 
 IF Piston5CmdForward AND alrPistonPosition[5] <= c_lrPistonUpperLimit THEN
 	
@@ -243,7 +255,9 @@ ELSIF Piston5CmdBackward AND alrPistonPosition[5] >= c_lrPistonLowerLimit THEN
 	
 END_IF
 
-// Piston 6 Actuation
+
+
+// --- Piston 6 Actuation ---
 
 IF Piston6CmdForward AND alrPistonPosition[6] <= c_lrPistonUpperLimit THEN
 	
@@ -255,7 +269,9 @@ ELSIF Piston6CmdBackward AND alrPistonPosition[6] >= c_lrPistonLowerLimit THEN
 	
 END_IF
 
-// Piston 7 Actuation
+
+
+// --- Piston 7 Actuation ---
 
 IF Piston7CmdForward AND alrPistonPosition[7] <= c_lrPistonUpperLimit THEN
 	
@@ -356,332 +372,332 @@ ELSIF Piston7NegativeLimitForceFALSE 		THEN
 	
 END_IF
 
-IF Piston1DeviceFault = 0 		THEN
+IF Piston1DeviceFault = INT#0 		THEN
 	
 	Piston1FaultString := '';
 	
-ELSIF Piston1DeviceFault = 10	THEN
+ELSIF Piston1DeviceFault = INT#10	THEN
 	
-	Piston1FaultString := 'Enable Feedback Fault';
+	Piston1FaultString := '';
 	
-ELSIF Piston1DeviceFault = 20	THEN
+ELSIF Piston1DeviceFault = INT#20	THEN
 	
-	Piston1FaultString	:= 'Disable Feedback Fault';
+	Piston1FaultString	:= '';
 	
-ELSIF Piston1DeviceFault = 30	THEN
+ELSIF Piston1DeviceFault = INT#30	THEN
 	
-	Piston1FaultString	:= 'Actuator Fault';
+	Piston1FaultString	:= '';
 	
-ELSIF Piston1DeviceFault = 40	THEN
+ELSIF Piston1DeviceFault = INT#40	THEN
 	
-	Piston1FaultString	:= 'Generic Fault';
+	Piston1FaultString	:= '';
 	
 END_IF
 
-IF Piston2DeviceFault = 0 		THEN
+IF Piston2DeviceFault = INT#0 		THEN
 	
 	Piston2FaultString := '';
 	
-ELSIF Piston2DeviceFault = 10	THEN
+ELSIF Piston2DeviceFault = INT#10	THEN
 	
-	Piston2FaultString := 'Enable Feedback Fault';
+	Piston2FaultString := '';
 	
-ELSIF Piston2DeviceFault = 20	THEN
+ELSIF Piston2DeviceFault = INT#20	THEN
 	
-	Piston2FaultString	:= 'Disable Feedback Fault';
+	Piston2FaultString	:= '';
 	
-ELSIF Piston2DeviceFault = 30	THEN
+ELSIF Piston2DeviceFault = INT#30	THEN
 	
-	Piston2FaultString	:= 'Actuator Fault';
+	Piston2FaultString	:= '';
 	
-ELSIF Piston2DeviceFault = 40	THEN
+ELSIF Piston2DeviceFault = INT#40	THEN
 	
-	Piston2FaultString	:= 'Generic Fault';
+	Piston2FaultString	:= '';
 	
 END_IF
 
-IF Piston3DeviceFault = 0 		THEN
+IF Piston3DeviceFault = INT#0 		THEN
 	
 	Piston3FaultString := '';
 	
-ELSIF Piston3DeviceFault = 10	THEN
+ELSIF Piston3DeviceFault = INT#10	THEN
 	
-	Piston3FaultString := 'Enable Feedback Fault';
+	Piston3FaultString := '';
 	
-ELSIF Piston3DeviceFault = 20	THEN
+ELSIF Piston3DeviceFault = INT#20	THEN
 	
-	Piston3FaultString	:= 'Disable Feedback Fault';
+	Piston3FaultString	:= '';
 	
-ELSIF Piston3DeviceFault = 30	THEN
+ELSIF Piston3DeviceFault = INT#30	THEN
 	
-	Piston3FaultString	:= 'Actuator Fault';
+	Piston3FaultString	:= '';
 	
-ELSIF Piston3DeviceFault = 40	THEN
+ELSIF Piston3DeviceFault = INT#40	THEN
 	
-	Piston3FaultString	:= 'Generic Fault';
+	Piston3FaultString	:= '';
 	
 END_IF
 
-IF Piston4DeviceFault = 0 		THEN
+IF Piston4DeviceFault = INT#0 		THEN
 	
 	Piston4FaultString := '';
 	
-ELSIF Piston4DeviceFault = 10	THEN
+ELSIF Piston4DeviceFault = INT#10	THEN
 	
-	Piston4FaultString := 'Enable Feedback Fault';
+	Piston4FaultString := '';
 	
-ELSIF Piston4DeviceFault = 20	THEN
+ELSIF Piston4DeviceFault = INT#20	THEN
 	
-	Piston4FaultString	:= 'Disable Feedback Fault';
+	Piston4FaultString	:= '';
 	
-ELSIF Piston4DeviceFault = 30	THEN
+ELSIF Piston4DeviceFault = INT#30	THEN
 	
-	Piston4FaultString	:= 'Actuator Fault';
+	Piston4FaultString	:= '';
 	
-ELSIF Piston4DeviceFault = 40	THEN
+ELSIF Piston4DeviceFault = INT#40	THEN
 	
-	Piston4FaultString	:= 'Generic Fault';
+	Piston4FaultString	:= '';
 	
 END_IF
 
-IF Piston5DeviceFault = 0 		THEN
+IF Piston5DeviceFault = INT#0 		THEN
 	
 	Piston5FaultString := '';
 	
-ELSIF Piston5DeviceFault = 10	THEN
+ELSIF Piston5DeviceFault = INT#10	THEN
 	
-	Piston5FaultString := 'Enable Feedback Fault';
+	Piston5FaultString := '';
 	
-ELSIF Piston5DeviceFault = 20	THEN
+ELSIF Piston5DeviceFault = INT#20	THEN
 	
-	Piston5FaultString	:= 'Disable Feedback Fault';
+	Piston5FaultString	:= '';
 	
-ELSIF Piston5DeviceFault = 30	THEN
+ELSIF Piston5DeviceFault = INT#30	THEN
 	
-	Piston5FaultString	:= 'Actuator Fault';
+	Piston5FaultString	:= '';
 	
-ELSIF Piston5DeviceFault = 40	THEN
+ELSIF Piston5DeviceFault = INT#40	THEN
 	
-	Piston5FaultString	:= 'Generic Fault';
+	Piston5FaultString	:= '';
 	
 END_IF
 
-IF Piston6DeviceFault = 0 		THEN
+IF Piston6DeviceFault = INT#0 		THEN
 	
 	Piston6FaultString := '';
 	
-ELSIF Piston6DeviceFault = 10	THEN
+ELSIF Piston6DeviceFault = INT#10	THEN
 	
-	Piston6FaultString := 'EnableFeedback Fault';
+	Piston6FaultString := '';
 	
-ELSIF Piston6DeviceFault = 20	THEN
+ELSIF Piston6DeviceFault = INT#20	THEN
 	
-	Piston6FaultString	:= 'Disable Feedback Fault';
+	Piston6FaultString	:= '';
 	
-ELSIF Piston6DeviceFault = 30	THEN
+ELSIF Piston6DeviceFault = INT#30	THEN
 	
-	Piston6FaultString	:= 'Actuator Fault';
+	Piston6FaultString	:= '';
 	
-ELSIF Piston6DeviceFault = 40	THEN
+ELSIF Piston6DeviceFault = INT#40	THEN
 	
-	Piston6FaultString	:= 'Generic Fault';
+	Piston6FaultString	:= '';
 	
 END_IF
 
-IF Piston7DeviceFault = 0 		THEN
+IF Piston7DeviceFault = INT#0 		THEN
 	
 	Piston7FaultString := '';
 	
-ELSIF Piston7DeviceFault = 10	THEN
+ELSIF Piston7DeviceFault = INT#10	THEN
 	
-	Piston7FaultString := 'Enable Feedback Fault';
+	Piston7FaultString := '';
 	
-ELSIF Piston7DeviceFault = 20	THEN
+ELSIF Piston7DeviceFault = INT#20	THEN
 	
-	Piston7FaultString	:= 'Disable Feedback Fault';
+	Piston7FaultString	:= '';
 	
-ELSIF Piston7DeviceFault = 30	THEN
+ELSIF Piston7DeviceFault = INT#30	THEN
 	
-	Piston7FaultString	:= 'Actuator Fault';
+	Piston7FaultString	:= '';
 	
-ELSIF Piston7DeviceFault = 40	THEN
+ELSIF Piston7DeviceFault = INT#40	THEN
 	
-	Piston7FaultString	:= 'Generic Fault';
-	
-END_IF
-
-IF Piston1DeviceState = 0 		THEN
-	
-	Piston1StateString := 'Off State';
-	
-ELSIF Piston1DeviceState = 10	THEN
-	
-	Piston1StateString := 'Disabled State';
-	
-ELSIF Piston1DeviceState = 20	THEN
-	
-	Piston1StateString	:= 'Enabling State';
-	
-ELSIF Piston1DeviceState = 30	THEN
-	
-	Piston1StateString	:= 'Enabled State';
-	
-ELSIF Piston1DeviceState = 40	THEN
-	
-	Piston1StateString	:= 'Disabling State';
+	Piston7FaultString	:= '';
 	
 END_IF
 
-IF Piston1DeviceState = 0 		THEN
+IF Piston1DeviceState = INT#0 		THEN
 	
-	Piston1StateString := 'Off State';
+	Piston1StateString := '';
 	
-ELSIF Piston1DeviceState = 10	THEN
+ELSIF Piston1DeviceState = INT#10	THEN
 	
-	Piston1StateString := 'Disabled State';
+	Piston1StateString := '';
 	
-ELSIF Piston1DeviceState = 20	THEN
+ELSIF Piston1DeviceState = INT#20	THEN
 	
-	Piston1StateString	:= 'Enabling State';
+	Piston1StateString	:= '';
 	
-ELSIF Piston1DeviceState = 30	THEN
+ELSIF Piston1DeviceState = INT#30	THEN
 	
-	Piston1StateString	:= 'Enabled State';
+	Piston1StateString	:= '';
 	
-ELSIF Piston1DeviceState = 40	THEN
+ELSIF Piston1DeviceState = INT#40	THEN
 	
-	Piston1StateString	:= 'Disabling State';
-	
-END_IF
-
-IF Piston2DeviceState = 0 		THEN
-	
-	Piston2StateString := 'Off State';
-	
-ELSIF Piston2DeviceState = 10	THEN
-	
-	Piston2StateString := 'Disabled State';
-	
-ELSIF Piston2DeviceState = 20	THEN
-	
-	Piston2StateString	:= 'Enabling State';
-	
-ELSIF Piston2DeviceState = 30	THEN
-	
-	Piston2StateString	:= 'Enabled State';
-	
-ELSIF Piston2DeviceState = 40	THEN
-	
-	Piston2StateString	:= 'Disabling State';
+	Piston1StateString	:= '';
 	
 END_IF
 
-IF Piston3DeviceState = 0 		THEN
+IF Piston1DeviceState = INT#0 		THEN
 	
-	Piston3StateString := 'Off State';
+	Piston1StateString := '';
 	
-ELSIF Piston3DeviceState = 10	THEN
+ELSIF Piston1DeviceState = INT#10	THEN
 	
-	Piston3StateString := 'Disabled State';
+	Piston1StateString := '';
 	
-ELSIF Piston3DeviceState = 20	THEN
+ELSIF Piston1DeviceState = INT#20	THEN
 	
-	Piston3StateString	:= 'Enabling State';
+	Piston1StateString	:= '';
 	
-ELSIF Piston3DeviceState = 30	THEN
+ELSIF Piston1DeviceState = INT#30	THEN
 	
-	Piston3StateString	:= 'Enabled State';
+	Piston1StateString	:= '';
 	
-ELSIF Piston3DeviceState = 40	THEN
+ELSIF Piston1DeviceState = INT#40	THEN
 	
-	Piston3StateString	:= 'Disabling State';
-	
-END_IF
-
-IF Piston4DeviceState = 0 		THEN
-	
-	Piston4StateString := 'Off State';
-	
-ELSIF Piston4DeviceState = 10	THEN
-	
-	Piston4StateString := 'Disabled State';
-	
-ELSIF Piston4DeviceState = 20	THEN
-	
-	Piston4StateString	:= 'Enabling State';
-	
-ELSIF Piston4DeviceState = 30	THEN
-	
-	Piston4StateString	:= 'Enabled State';
-	
-ELSIF Piston4DeviceState = 40	THEN
-	
-	Piston4StateString	:= 'Disabling State';
+	Piston1StateString	:= '';
 	
 END_IF
 
-IF Piston5DeviceState = 0 		THEN
+IF Piston2DeviceState = INT#0 		THEN
 	
-	Piston5StateString := 'Off State';
+	Piston2StateString := '';
 	
-ELSIF Piston5DeviceState = 10	THEN
+ELSIF Piston2DeviceState = INT#10	THEN
 	
-	Piston5StateString := 'Disabled State';
+	Piston2StateString := '';
 	
-ELSIF Piston5DeviceState = 20	THEN
+ELSIF Piston2DeviceState = INT#20	THEN
 	
-	Piston5StateString	:= 'Enabling State';
+	Piston2StateString	:= '';
 	
-ELSIF Piston5DeviceState = 30	THEN
+ELSIF Piston2DeviceState = INT#30	THEN
 	
-	Piston5StateString	:= 'Enabled State';
+	Piston2StateString	:= '';
 	
-ELSIF Piston5DeviceState = 40	THEN
+ELSIF Piston2DeviceState = INT#40	THEN
 	
-	Piston5StateString	:= 'Disabling State';
-	
-END_IF
-
-IF Piston6DeviceState = 0 		THEN
-	
-	Piston6StateString := 'Off State';
-	
-ELSIF Piston6DeviceState = 10	THEN
-	
-	Piston6StateString := 'Disabled State';
-	
-ELSIF Piston6DeviceState = 20	THEN
-	
-	Piston6StateString	:= 'Enabling State';
-	
-ELSIF Piston6DeviceState = 30	THEN
-	
-	Piston6StateString	:= 'Enabled State';
-	
-ELSIF Piston6DeviceState = 40	THEN
-	
-	Piston6StateString	:= 'Disabling State';
+	Piston2StateString	:= '';
 	
 END_IF
 
-IF Piston7DeviceState = 0 		THEN
+IF Piston3DeviceState = INT#0 		THEN
 	
-	Piston7StateString := 'Off State';
+	Piston3StateString := '';
 	
-ELSIF Piston7DeviceState = 10	THEN
+ELSIF Piston3DeviceState = INT#10	THEN
 	
-	Piston7StateString := 'Disabled State';
+	Piston3StateString := '';
 	
-ELSIF Piston7DeviceState = 20	THEN
+ELSIF Piston3DeviceState = INT#20	THEN
 	
-	Piston7StateString	:= 'Enabling State';
+	Piston3StateString	:= '';
 	
-ELSIF Piston7DeviceState = 30	THEN
+ELSIF Piston3DeviceState = INT#30	THEN
 	
-	Piston7StateString	:= 'Enabled State';
+	Piston3StateString	:= '';
 	
-ELSIF Piston7DeviceState = 40	THEN
+ELSIF Piston3DeviceState = INT#40	THEN
 	
-	Piston7StateString	:= 'Disabling State';
+	Piston3StateString	:= '';
+	
+END_IF
+
+IF Piston4DeviceState = INT#0 		THEN
+	
+	Piston4StateString := '';
+	
+ELSIF Piston4DeviceState = INT#10	THEN
+	
+	Piston4StateString := '';
+	
+ELSIF Piston4DeviceState = INT#20	THEN
+	
+	Piston4StateString	:= '';
+	
+ELSIF Piston4DeviceState = INT#30	THEN
+	
+	Piston4StateString	:= '';
+	
+ELSIF Piston4DeviceState = INT#40	THEN
+	
+	Piston4StateString	:= '';
+	
+END_IF
+
+IF Piston5DeviceState = INT#0 		THEN
+	
+	Piston5StateString := '';
+	
+ELSIF Piston5DeviceState = INT#10	THEN
+	
+	Piston5StateString := '';
+	
+ELSIF Piston5DeviceState = INT#20	THEN
+	
+	Piston5StateString	:= '';
+	
+ELSIF Piston5DeviceState = INT#30	THEN
+	
+	Piston5StateString	:= '';
+	
+ELSIF Piston5DeviceState = INT#40	THEN
+	
+	Piston5StateString	:= '';
+	
+END_IF
+
+IF Piston6DeviceState = INT#0 		THEN
+	
+	Piston6StateString := '';
+	
+ELSIF Piston6DeviceState = INT#10	THEN
+	
+	Piston6StateString := '';
+	
+ELSIF Piston6DeviceState = INT#20	THEN
+	
+	Piston6StateString	:= '';
+	
+ELSIF Piston6DeviceState = INT#30	THEN
+	
+	Piston6StateString	:= '';
+	
+ELSIF Piston6DeviceState = INT#40	THEN
+	
+	Piston6StateString	:= '';
+	
+END_IF
+
+IF Piston7DeviceState = INT#0 		THEN
+	
+	Piston7StateString := '';
+	
+ELSIF Piston7DeviceState = INT#10	THEN
+	
+	Piston7StateString := '';
+	
+ELSIF Piston7DeviceState = INT#20	THEN
+	
+	Piston7StateString	:= '';
+	
+ELSIF Piston7DeviceState = INT#30	THEN
+	
+	Piston7StateString	:= '';
+	
+ELSIF Piston7DeviceState = INT#40	THEN
+	
+	Piston7StateString	:= '';
 	
 END_IF
