@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 08
 * Brief		: Sensors Global Variables
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
