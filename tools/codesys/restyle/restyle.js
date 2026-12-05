@@ -3,7 +3,7 @@
 // env:   RESTYLE_DATE=YYYY-MM-DD (header date, default today), RESTYLE_HOLDER (copyright holder)
 'use strict';
 const fs = require('fs'); const http = require('http'); const path = require('path');
-const F = require('./fmt'); const { parseObjects } = require('./parse');
+const F = require('./fmt'); const { finish } = require('./finish'); const { buildTypes } = require('./types'); const { parseObjects } = require('./parse');
 
 const call = (action, args) => new Promise(res => {
   const req = http.request({ host: '127.0.0.1', port: +(process.env.BRIDGE_PORT || 8765), method: 'POST', timeout: 1800000 }, r => {
@@ -218,16 +218,20 @@ async function dryEach(renames, kind) {
 
   // ---------- 3. format every ST object
   ({ nodes, objs } = await readAll());
+  const types = buildTypes(objs);
   const calls = [];
   for (const o of objs) {
     const parent = o.path.split('/').slice(-2, -1)[0] || '';
-    const brief = briefFor(o, parent);
+    // keep a Brief written earlier; only objects without a header get a generated one
+    const oldBrief = ((o.decl || o.impl || '').match(/^\* Brief\s*:\s*(.+)$/m) || [])[1];
+    const brief = oldBrief ? oldBrief.trim() : briefFor(o, parent);
     const hdr = F.header(o.name, LABEL, brief, DATE, HOLDER);
     const args = { path: o.path, skipHeaderCheck: true };
     if (o.decl != null && o.decl.trim() !== '' ) args.declaration = hdr + F.formatDecl(o.decl, o);
     else if (o.decl != null && o.kind !== 'action') args.declaration = hdr;
     if (o.impl != null && !o.graphical) {
-      const fi = F.formatImpl(o.impl, o);
+      const parentObj = objs.find(x => x.path === o.path.split('/').slice(0, -1).join('/'));
+      const fi = finish(F.formatImpl(o.impl, o), types.ctxFor(o, parentObj), m => log('  ' + o.path + ': ' + m));
       args.implementation = (o.kind === 'action' || o.decl == null) ? hdr + fi.replace(/^\n/, '') : fi;
     }
     if (args.declaration || args.implementation) calls.push({ action: 'write_object', args });

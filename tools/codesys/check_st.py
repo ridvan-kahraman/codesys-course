@@ -357,6 +357,8 @@ def check_file(path, rep, copyright_holder):
     for i, l in enumerate(lines):
         if l.strip() in ("END_VAR", "END_TYPE"):
             impl = i + 1
+        elif impl == after_header and re.match(r"^(PROGRAM|FUNCTION_BLOCK|FUNCTION|METHOD)\b", l.strip()):
+            impl = i + 1        # no VAR block: the body starts after the POU line
     check_body(path, lines, impl, rep)
     if kind in ("PROGRAM", "FUNCTION_BLOCK", "FUNCTION", "METHOD"):
         check_sections(path, lines, impl, rep)
