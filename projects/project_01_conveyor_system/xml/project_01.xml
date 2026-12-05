@@ -1480,6 +1480,8 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
 IF start THEN
 	
 	conveyor1:=TRUE;
@@ -1508,19 +1510,19 @@ val3:=C3.CV;
 T1(IN:=piston, PT:=T#5S);
 elapsedTime:=T1.ET;
 
-IF val1=3 THEN
+IF val1=WORD#3 THEN
 	
 	conveyor1:=FALSE;
 	
 END_IF
 
-IF val2=5 THEN
+IF val2=WORD#5 THEN
 	
 	conveyor2:=FALSE;
 	
 END_IF
 
-IF val3=8 THEN
+IF val3=WORD#8 THEN
 	
 	conveyor3:=FALSE;
 	

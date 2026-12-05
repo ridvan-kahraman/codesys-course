@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 01
 * Brief		: ST Program
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -12,6 +12,8 @@
 
 PROGRAM PRG_ST
 
+
+// --- Main Logic ---
 
 IF start THEN
 	
@@ -41,19 +43,19 @@ val3:=C3.CV;
 T1(IN:=piston, PT:=T#5S);
 elapsedTime:=T1.ET;
 
-IF val1=3 THEN
+IF val1=WORD#3 THEN
 	
 	conveyor1:=FALSE;
 	
 END_IF
 
-IF val2=5 THEN
+IF val2=WORD#5 THEN
 	
 	conveyor2:=FALSE;
 	
 END_IF
 
-IF val3=8 THEN
+IF val3=WORD#8 THEN
 	
 	conveyor3:=FALSE;
 	
