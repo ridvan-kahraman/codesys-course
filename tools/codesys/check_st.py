@@ -526,7 +526,7 @@ def check_literals(path, lines, start, rep):
             if re.search(r"[a-z]", m.group(1)):
                 rep.add(path, i + 1, "LITERAL", "time literal '%s': upper case units (T#500MS)" % m.group(0))
         flat = re.sub(r"\[[^\]]*\]", "[]", code)                 # array indexes
-        flat = re.sub(r"\b\w*#[\w.]+", "LIT", flat)               # typed / based literals
+        flat = re.sub(r"\b\w*#-?[\w.]+", "LIT", flat)             # typed / based literals (INT#-1 too)
         for m in BARE_INT.finditer(flat):
             before, after = flat[:m.start()], flat[m.end():]
             if OPERATOR_BEFORE.search(before) or OPERATOR_AFTER.match(after):

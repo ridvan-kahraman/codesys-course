@@ -70,7 +70,8 @@ function buildTypes(objs) {
       const n = name.split('.').pop().toLowerCase();
       const builtin = { abs: null, limit: null, min: null, max: null, sel: null };
       if (n in builtin) return null;
-      const r = returns[n]; return r ? base(r).toUpperCase() : null;
+      const lib = { getdatetime: 'ULINT' };      // library functions used in this repo
+      const r = returns[n] || lib[n]; return r ? base(r).toUpperCase() : null;
     }
     return { pathType, callType, kind: o.kind };
   }

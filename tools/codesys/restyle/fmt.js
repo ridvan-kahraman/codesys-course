@@ -1,7 +1,8 @@
 // Pure formatting / naming helpers for the CODESYS restyle (no CODESYS calls here).
 'use strict';
 
-const SMALL = new Set(['a', 'an', 'and', 'as', 'at', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'vs', 'via', 'with']);
+// lower-case words in Title Case; In, From, With, Is, Not, A, Per are capitalized (as in check_st.py)
+const SMALL = new Set(['and', 'as', 'at', 'by', 'for', 'of', 'on', 'or', 'the', 'to', 'vs', 'via']);
 const TYPE_PREFIX = {
   BOOL: 'x', BYTE: 'b', WORD: 'w', DWORD: 'dw', LWORD: 'lw', SINT: 'si', USINT: 'usi', INT: 'i', UINT: 'ui',
   DINT: 'di', UDINT: 'udi', LINT: 'li', ULINT: 'uli', REAL: 'r', LREAL: 'lr', STRING: 's', WSTRING: 'ws',

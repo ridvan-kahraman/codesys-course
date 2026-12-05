@@ -65,11 +65,12 @@ function operandRight(s, b) {
   return m[6] ? { call: m[2] } : { path: m[2] };
 }
 
+const SIGNED = { USINT: 'SINT', UINT: 'INT', UDINT: 'DINT', ULINT: 'LINT', BYTE: 'SINT', WORD: 'INT', DWORD: 'DINT', LWORD: 'LINT' };
 function literalFor(n, typ) {
-  if (INT_TYPES.includes(typ)) return typ + '#' + n;
+  if (INT_TYPES.includes(typ)) return (n.startsWith('-') && SIGNED[typ] ? SIGNED[typ] : typ) + '#' + n;
   if (REAL_TYPES.includes(typ)) return typ + '#' + n + (n.includes('.') ? '' : '.0');
-  if (typ === 'TIME' && !n.includes('.')) return 'UDINT#' + n;     // TIME * / ANY_INT
-  if (typ === 'LTIME' && !n.includes('.')) return 'ULINT#' + n;
+  if (typ === 'TIME' && !n.includes('.')) return 'DINT#' + n;      // TIME * / DINT
+  if (typ === 'LTIME' && !n.includes('.')) return 'LINT#' + n;
   return null;
 }
 
@@ -107,6 +108,7 @@ function typeLiterals(lines, ctx, log) {
       void l; void r;
       // last resort: any numeric variable in the same line
       for (const id of code.replace(/'[^']*'/g, '').match(/(?<![\w#.])[A-Za-z_][\w.]*(?![\w(])/g) || []) cands.push({ path: id });
+      for (const cm of code.matchAll(/([A-Za-z_][\w.]*)\s*\(/g)) cands.push({ call: cm[1] });
       let typ = null;
       for (const c of cands) { typ = c.call ? ctx.callType(c.call) : ctx.pathType(c.path); if (typ && (INT_TYPES.includes(typ) || REAL_TYPES.includes(typ) || /^L?TIME$/.test(typ))) break; typ = null; }
       const lit = typ && literalFor(num, typ);
@@ -247,6 +249,16 @@ function sections(lines, defaultName) {
     const prevBlank = i === 0 || lines.slice(0, i).every(isBlank) || isBlank(lines[i - 1]);
     const nextBlank = i + 1 < lines.length && isBlank(lines[i + 1]);
     if (prevBlank && nextBlank) lines[i] = '// --- ' + l.slice(3).trim() + ' ---';
+  }
+  // a header right after another header (nothing between) is a step comment above the code
+  for (let i = 0, prev = -1; i < lines.length; i++) {
+    if (isBlank(lines[i])) continue;
+    const m = lines[i].match(/^\/\/ --- (.+) ---$/);
+    if (m && prev >= 0 && /^\/\/ --- .+ ---$/.test(lines[prev])) {
+      lines[i] = '// ' + m[1];
+      while (i + 1 < lines.length && isBlank(lines[i + 1])) lines.splice(i + 1, 1);
+    }
+    prev = i;
   }
   // first content line must be a header
   let first = lines.findIndex((l, i) => !isBlank(l));
