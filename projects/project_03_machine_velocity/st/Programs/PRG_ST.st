@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 03
 * Brief		: ST Program
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -43,39 +43,45 @@ VAR
 END_VAR
 
 
-// Inıtialization Procedure
+// --- Inıtialization Procedure ---
 
-IF lowVelocityValue <> 0 THEN
+IF lowVelocityValue <> INT#0 THEN
 	
 	machineVelocity:=lowVelocityValue;
 	machineReady:=TRUE;
 	
-ELSIF lowVelocityValue = 0 THEN
+ELSIF lowVelocityValue = INT#0 THEN
 	
 	machineVelocity:=lowVelocityValue;
 	machineReady:=FALSE;
 	
 END_IF
 
-// Machine Activation Condition
+
+
+// --- Machine Activation Condition ---
 
 startTimer(
-	IN:=machineReady AND safetyBarrierClosed AND emergencyOk AND startButton AND NOT stopButton,
-	PT:=machineStartTime);
+	IN	:= machineReady AND safetyBarrierClosed AND emergencyOk AND startButton AND NOT stopButton,
+	PT	:= machineStartTime);
 
 IF startTimer.Q THEN
 	
 	machineRunning:=TRUE;
 
-// Machine Deactivation Condition
-	
+
+
+// --- Machine Deactivation Condition ---
+
 ELSIF stopButton OR NOT emergencyOk OR NOT safetyBarrierClosed OR NOT machineReady THEN
 	
 	machineRunning:=FALSE;
 	
 END_IF
 
-// Machine Velocity Management
+
+
+// --- Machine Velocity Management ---
 
 IF highVelocityButton AND NOT lowVelocityButton THEN
 	
@@ -87,14 +93,16 @@ ELSIF lowVelocityButton AND NOT highVelocityButton THEN
 	
 END_IF
 
-// Piece Counting
+
+
+// --- Piece Counting ---
 
 pieceProductCount(
-	CU:=blinkPieceProduct.OUT,
-	PV:=0,
-	RESET:=NOT machineRunning,
-	CV=>piecesNumber);
+	CU		:= blinkPieceProduct.OUT,
+	PV		:= 0,
+	RESET	:= NOT machineRunning,
+	CV		=> piecesNumber);
 blinkPieceProduct(
-	ENABLE:=machineRunning,
-	TIMELOW:=pieceProductiontime/2,
-	TIMEHIGH:=pieceProductiontime/2);
+	ENABLE		:= machineRunning,
+	TIMELOW		:= pieceProductiontime/DINT#2,
+	TIMEHIGH	:= pieceProductiontime/DINT#2);

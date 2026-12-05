@@ -3173,39 +3173,45 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Inıtialization Procedure
+// --- Inıtialization Procedure ---
 
-IF lowVelocityValue &lt;&gt; 0 THEN
+IF lowVelocityValue &lt;&gt; INT#0 THEN
 	
 	machineVelocity:=lowVelocityValue;
 	machineReady:=TRUE;
 	
-ELSIF lowVelocityValue = 0 THEN
+ELSIF lowVelocityValue = INT#0 THEN
 	
 	machineVelocity:=lowVelocityValue;
 	machineReady:=FALSE;
 	
 END_IF
 
-// Machine Activation Condition
+
+
+// --- Machine Activation Condition ---
 
 startTimer(
-	IN:=machineReady AND safetyBarrierClosed AND emergencyOk AND startButton AND NOT stopButton,
-	PT:=machineStartTime);
+	IN	:= machineReady AND safetyBarrierClosed AND emergencyOk AND startButton AND NOT stopButton,
+	PT	:= machineStartTime);
 
 IF startTimer.Q THEN
 	
 	machineRunning:=TRUE;
 
-// Machine Deactivation Condition
-	
+
+
+// --- Machine Deactivation Condition ---
+
 ELSIF stopButton OR NOT emergencyOk OR NOT safetyBarrierClosed OR NOT machineReady THEN
 	
 	machineRunning:=FALSE;
 	
 END_IF
 
-// Machine Velocity Management
+
+
+// --- Machine Velocity Management ---
 
 IF highVelocityButton AND NOT lowVelocityButton THEN
 	
@@ -3217,17 +3223,19 @@ ELSIF lowVelocityButton AND NOT highVelocityButton THEN
 	
 END_IF
 
-// Piece Counting
+
+
+// --- Piece Counting ---
 
 pieceProductCount(
-	CU:=blinkPieceProduct.OUT,
-	PV:=0,
-	RESET:=NOT machineRunning,
-	CV=&gt;piecesNumber);
+	CU		:= blinkPieceProduct.OUT,
+	PV		:= 0,
+	RESET	:= NOT machineRunning,
+	CV		=&gt; piecesNumber);
 blinkPieceProduct(
-	ENABLE:=machineRunning,
-	TIMELOW:=pieceProductiontime/2,
-	TIMEHIGH:=pieceProductiontime/2);
+	ENABLE		:= machineRunning,
+	TIMELOW		:= pieceProductiontime/DINT#2,
+	TIMEHIGH	:= pieceProductiontime/DINT#2);
 </xhtml>
                   </ST>
                 </body>
