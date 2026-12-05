@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 06
 * Brief		: Main Program Modular Program
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -18,6 +18,8 @@ VAR
 	
 END_VAR
 
+
+// --- Main Logic ---
 
 StationCall_Action();
 
@@ -51,11 +53,11 @@ CASE (uiState) OF
 		
 	10:	// Wait for All Stations to Be Running
 		
-		IF ExtractionStation.o_eStationState = EnumStationState.Running AND
-			LeverStation.o_eStationState = EnumStationState.Running AND
-			ElevatorStation.o_eStationState = EnumStationState.Running AND
-			DrillingStation.o_eStationState = EnumStationState.Running AND
-			TableStation.o_eStationState = EnumStationState.Running THEN
+		IF	ExtractionStation.o_eStationState = EnumStationState.Running	AND
+			LeverStation.o_eStationState = EnumStationState.Running			AND
+			ElevatorStation.o_eStationState = EnumStationState.Running		AND
+			DrillingStation.o_eStationState = EnumStationState.Running		AND
+			TableStation.o_eStationState = EnumStationState.Running			THEN
 			
 			ExtractionStation.i_xStart	:= FALSE;
 			LeverStation.i_xStart 		:= FALSE;
@@ -71,12 +73,12 @@ CASE (uiState) OF
 		
 	500:	// Hold State
 		
-		IF ExtractionStation.o_eStationState = EnumStationState.Holding AND
-			LeverStation.o_eStationState = EnumStationState.Holding AND
-			ElevatorStation.o_eStationState = EnumStationState.Holding AND
-			DrillingStation.o_eStationState = EnumStationState.Holding AND
-			TableStation.o_eStationState = EnumStationState.Holding AND
-			NOT HoldButton THEN
+		IF	ExtractionStation.o_eStationState = EnumStationState.Holding	AND
+			LeverStation.o_eStationState = EnumStationState.Holding			AND
+			ElevatorStation.o_eStationState = EnumStationState.Holding		AND
+			DrillingStation.o_eStationState = EnumStationState.Holding		AND
+			TableStation.o_eStationState = EnumStationState.Holding			AND
+			NOT HoldButton													THEN
 			
 			ExtractionStation.i_xHold	:= FALSE;
 			LeverStation.i_xHold		:= FALSE;
@@ -90,19 +92,25 @@ CASE (uiState) OF
 		
 	1000:	// Stop State
 		
-		IF ExtractionStation.o_eStationState = EnumStationState.NotRunning AND
-			LeverStation.o_eStationState = EnumStationState.NotRunning AND
-			ElevatorStation.o_eStationState = EnumStationState.NotRunning AND
-			DrillingStation.o_eStationState = EnumStationState.NotRunning AND
-			TableStation.o_eStationState = EnumStationState.NotRunning THEN
+		IF	ExtractionStation.o_eStationState = EnumStationState.NotRunning	AND
+			LeverStation.o_eStationState = EnumStationState.NotRunning		AND
+			ElevatorStation.o_eStationState = EnumStationState.NotRunning	AND
+			DrillingStation.o_eStationState = EnumStationState.NotRunning	AND
+			TableStation.o_eStationState = EnumStationState.NotRunning		THEN
 			
 			uiState := 0;
 			
 		END_IF
 	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-// Emergency Management
+
+
+// --- Emergency Management ---
 
 IF EmergencyButton THEN
 	
@@ -110,9 +118,11 @@ IF EmergencyButton THEN
 	
 END_IF
 
-// Stop Management
 
-IF StopButton AND uiState <> 0 AND uiState <> 1000 THEN
+
+// --- Stop Management ---
+
+IF StopButton AND uiState <> UINT#0 AND uiState <> UINT#1000 THEN
 	
 	ExtractionStation.i_xStop := TRUE;
 	LeverStation.i_xStop := TRUE;
@@ -124,9 +134,11 @@ IF StopButton AND uiState <> 0 AND uiState <> 1000 THEN
 	
 END_IF
 
-// Hold Management
 
-IF HoldButton AND uiState <> 0 AND uiState <> 1000 AND uiState <> 500 THEN
+
+// --- Hold Management ---
+
+IF HoldButton AND uiState <> UINT#0 AND uiState <> UINT#1000 AND uiState <> UINT#500 THEN
 	
 	ExtractionStation.i_xHold	:= TRUE;
 	LeverStation.i_xHold		:= TRUE;

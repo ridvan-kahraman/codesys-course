@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 06
 * Brief		: Main Program Program
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -23,6 +23,8 @@ VAR
 	
 END_VAR
 
+
+// --- Main Logic ---
 
 CASE uiState OF
 	
@@ -217,7 +219,7 @@ CASE uiState OF
 			
 		END_IF
 		
-	110:	// Move Product Forward with Air Actuation
+	110:	// Move Product Forward With Air Actuation
 		
 		AirActuation := TRUE;
 		IF ProductOnTableEntry THEN
@@ -272,7 +274,7 @@ CASE uiState OF
 		
 	1000:	// Stop State
 		
-		// Product in Feed
+		// Product In Feed
 		ProductsInFeedEnable := FALSE;
 		
 		// Pistons
@@ -328,34 +330,38 @@ CASE uiState OF
 			
 		END_IF
 		
-		IF PistonStartPositionSensor AND LeverLeftPositionSensor AND ElevatorBottomSensor AND
-			DrillTopSensor AND TablePickupPositionSensor THEN
+		IF	PistonStartPositionSensor AND LeverLeftPositionSensor AND ElevatorBottomSensor	AND
+			DrillTopSensor AND TablePickupPositionSensor									THEN
 			
 			uiState := 0;
 			
 		END_IF
 	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-IF uiState <> 0 AND StopButton THEN
+IF uiState <> UINT#0 AND StopButton THEN
 	
 	uiState := 1000;
 	
 END_IF
 
-IF uiState <> 0 AND EmergencyButton THEN
+IF uiState <> UINT#0 AND EmergencyButton THEN
 	
 	uiState := 0;
 	
 END_IF
 
-IF uiState <> 0 AND uiState <> 500 AND uiState <> 1000 AND HoldButton THEN
+IF uiState <> UINT#0 AND uiState <> UINT#500 AND uiState <> UINT#1000 AND HoldButton THEN
 	
 	xHoldRequest := TRUE;
 	
 END_IF
 
-IF uiState <> 80 AND uiState <> 90 AND uiState <> 110 AND uiState <> 120 AND uiState <> 500 AND xHoldRequest THEN
+IF uiState <> UINT#80 AND uiState <> UINT#90 AND uiState <> UINT#110 AND uiState <> UINT#120 AND uiState <> UINT#500 AND xHoldRequest THEN
 	
 	xHoldRequest := FALSE;
 	uiHoldState := uiState;
@@ -363,4 +369,4 @@ IF uiState <> 80 AND uiState <> 90 AND uiState <> 110 AND uiState <> 120 AND uiS
 	
 END_IF
 
-tonGenericTimer(ET=> );
+tonGenericTimer();

@@ -1317,7 +1317,7 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Actuator Forces
+// --- Actuator Forces ---
 
 IF MovePistonForwardForceTRUE THEN
 	
@@ -1429,7 +1429,9 @@ ELSIF TableGripperForceFALSE THEN
 	
 END_IF
 
-// Sensors Mapping
+
+
+// --- Sensors Mapping ---
 
 PistonStartPositionSensor := lrPistonPosition &lt;= c_lrPistonLowerLimit;
 ProductOnPistonStartSensor := lrProductOnPistonPosition &lt;= c_lrPistonLowerLimit AND xProductOnPiston;
@@ -1441,7 +1443,9 @@ ElevatorTopSensor := lrElevatorPosition &gt;= c_lrElevatorUpperLimit;
 DrillTopSensor := lrDrillingPosition &lt;= c_lrDrillingLowerLimit;
 DrillBottomSensor := lrDrillingPosition &gt;= c_lrDrillingUpperLimit;
 
-// Actuators Mapping
+
+
+// --- Actuators Mapping ---
 
 xPistonForward := g_xMovePistonForward;
 xPistonBackward := NOT g_xMovePistonForward;
@@ -1468,7 +1472,9 @@ IF StartButton AND NOT ProductsInfeedEnable THEN
 	
 END_IF
 
-// New Product
+
+
+// --- New Product ---
 
 tonNewProduct(IN:= lrPistonPosition &lt;= c_lrPistonLowerLimit AND NOT xProductOnPiston AND ProductsInfeedEnable, PT:= tNewProduct, Q=&gt; xNewProduct);
 
@@ -1476,11 +1482,13 @@ IF xNewProduct AND lrPistonPosition &lt;= c_lrPistonLowerLimit AND NOT xProductO
 	
 	xProductOnPiston := TRUE;
 	lrProductOnPistonPosition := 0;
-	xProductOnPistonColor := (GetDateTime()/1000*GetDateTime()/100*GetDateTime()/10) MOD 2 = 0;
+	xProductOnPistonColor := (GetDateTime()/ULINT#1000*GetDateTime()/ULINT#100*GetDateTime()/ULINT#10) MOD ULINT#2 = ULINT#0;
 	
 END_IF
 
-// Piston Movement
+
+
+// --- Piston Movement ---
 
 IF xPistonForward AND lrPistonPosition &lt; c_lrPistonUpperLimit THEN
 	
@@ -1498,7 +1506,9 @@ IF xPistonBackward AND lrPistonPosition &gt; c_lrPistonLowerLimit THEN
 	
 END_IF
 
-// Piston To Lever Transition
+
+
+// --- Piston To Lever Transition ---
 
 IF xProductOnPiston AND NOT xProductOnLever AND lrProductOnPistonPosition = c_lrPistonUpperLimit AND lrLeverPosition = c_lrLeverLowerLimit AND xLeverGripper THEN
 	
@@ -1508,7 +1518,9 @@ IF xProductOnPiston AND NOT xProductOnLever AND lrProductOnPistonPosition = c_lr
 	
 END_IF
 
-// Lever Movement
+
+
+// --- Lever Movement ---
 
 IF xLeverForward AND lrLeverPosition &lt; c_lrLeverUpperLimit THEN
 	
@@ -1520,9 +1532,11 @@ ELSIF xLeverBackward AND lrLeverPosition &gt; c_lrLeverLowerLimit THEN
 	
 END_IF
 
-// Lever to Elevator Transition
 
-IF xProductOnLever AND NOT xProductOnElevator AND lrLeverPosition &gt;= c_lrLeverUpperLimit-2 AND lrElevatorPosition = c_lrElevatorLowerLimit AND NOT xLeverGripper THEN
+
+// --- Lever to Elevator Transition ---
+
+IF xProductOnLever AND NOT xProductOnElevator AND lrLeverPosition &gt;= c_lrLeverUpperLimit-LREAL#2.0 AND lrElevatorPosition = c_lrElevatorLowerLimit AND NOT xLeverGripper THEN
 	
 	xProductOnLever := FALSE;
 	xProductOnElevator := TRUE;
@@ -1534,7 +1548,9 @@ ELSIF xProductOnLever AND NOT xLeverGripper THEN
 	
 END_IF
 
-// Elevator Movement
+
+
+// --- Elevator Movement ---
 
 IF xElevatorForward AND lrElevatorPosition &lt; c_lrElevatorUpperLimit AND lrLeverPosition &lt;= c_lrLeverObstructionPosition THEN
 	
@@ -1546,9 +1562,11 @@ ELSIF xElevatorBackward AND lrElevatorPosition &gt; c_lrElevatorLowerLimit AND l
 	
 END_IF
 
-// Elevator To Air Transition
 
-IF xProductOnElevator AND NOT xProductOnAir AND lrElevatorPosition &gt;= c_lrElevatorUpperLimit-2 AND lrAirPosition = c_lrAirLowerLimit THEN
+
+// --- Elevator To Air Transition ---
+
+IF xProductOnElevator AND NOT xProductOnAir AND lrElevatorPosition &gt;= c_lrElevatorUpperLimit-LREAL#2.0 AND lrAirPosition = c_lrAirLowerLimit THEN
 	
 	xProductOnElevator := FALSE;
 	xProductOnAir := TRUE;
@@ -1570,26 +1588,32 @@ IF xDrillingBackward AND lrDrillingPosition &gt; c_lrDrillingLowerLimit THEN
 	
 END_IF
 
-// Drilling Simulation
 
-tonDrill(IN:= lrDrillingPosition &gt;= c_lrDrillingUpperLimit AND xDrillingActuator AND xProductOnAir, PT:= tDrill, ET=&gt; );
+
+// --- Drilling Simulation ---
+
+tonDrill(IN:= lrDrillingPosition &gt;= c_lrDrillingUpperLimit AND xDrillingActuator AND xProductOnAir, PT:= tDrill);
 IF tonDrill.Q THEN
 	
 	xProductOnAirDrilled := TRUE;
 	
 END_IF
 
-// Air Movement
+
+
+// --- Air Movement ---
 
 IF xAirForward AND lrProductOnAirPosition &lt; c_lrAirUpperLimit THEN
 	
-	lrProductOnAirPosition := lrProductOnAirPosition + 1;
+	lrProductOnAirPosition := lrProductOnAirPosition + LREAL#1.0;
 	
 END_IF
 
-// Air to Table Transition
 
-IF xProductOnAir AND NOT xProductOnTable AND lrProductOnAirPosition &gt;= c_lrAirUpperLimit -2 AND (lrTablePosition &lt;= 5 OR lrTablePosition &gt;= 355) AND xTableGripper THEN
+
+// --- Air to Table Transition ---
+
+IF xProductOnAir AND NOT xProductOnTable AND lrProductOnAirPosition &gt;= c_lrAirUpperLimit -LREAL#2.0 AND (lrTablePosition &lt;= LREAL#5.0 OR lrTablePosition &gt;= LREAL#355.0) AND xTableGripper THEN
 	
 	xProductOnTable := TRUE;
 	xProductOnAir := FALSE;
@@ -1599,18 +1623,20 @@ IF xProductOnAir AND NOT xProductOnTable AND lrProductOnAirPosition &gt;= c_lrAi
 	
 END_IF
 
-// Table Movement
+
+
+// --- Table Movement ---
 
 IF xTableForward THEN
 	
 	lrTablePosition := lrTablePosition + c_lrTableIncrement;
-	IF lrTablePosition &gt; 360 THEN
+	IF lrTablePosition &gt; LREAL#360.0 THEN
 		
-		lrTablePosition := lrTablePosition - 360;
+		lrTablePosition := lrTablePosition - LREAL#360.0;
 		
-	ELSIF lrTablePosition &lt; 0 THEN
+	ELSIF lrTablePosition &lt; LREAL#0.0 THEN
 		
-		lrTablePosition := lrTablePosition + 360;
+		lrTablePosition := lrTablePosition + LREAL#360.0;
 		
 	END_IF
 	
@@ -1625,12 +1651,12 @@ END_IF
 
 ProductOnDrillingStation := xProductOnAir AND lrProductOnAirPosition &lt;= c_lrAirLowerLimit;
 ProductOnElevator := xProductOnElevator;
-ProductOnTableEntry := (xProductOnAir AND (lrProductOnAirPosition &gt;= c_lrAirUpperLimit -1)) OR (xProductOnTable AND (lrTablePosition &lt;= 4 OR lrTablePosition &gt;= 356));
-TablePickupPositionSensor := lrTablePosition &lt;= 1 OR lrTablePosition &gt;= 359;
-TableBlueDropPositionSensor := lrTablePosition &gt;= 118 AND lrTablePosition &lt;= 122;
-TableRedDropPositionSensor := lrTablePosition &gt;= 238 AND lrTablePosition &lt;= 242;
+ProductOnTableEntry := (xProductOnAir AND (lrProductOnAirPosition &gt;= c_lrAirUpperLimit -LREAL#1.0)) OR (xProductOnTable AND (lrTablePosition &lt;= LREAL#4.0 OR lrTablePosition &gt;= LREAL#356.0));
+TablePickupPositionSensor := lrTablePosition &lt;= LREAL#1.0 OR lrTablePosition &gt;= LREAL#359.0;
+TableBlueDropPositionSensor := lrTablePosition &gt;= LREAL#118.0 AND lrTablePosition &lt;= LREAL#122.0;
+TableRedDropPositionSensor := lrTablePosition &gt;= LREAL#238.0 AND lrTablePosition &lt;= LREAL#242.0;
 
-IF (xProductOnAir AND lrProductOnAirPosition &gt;= c_lrAirUpperLimit-4) THEN
+IF (xProductOnAir AND lrProductOnAirPosition &gt;= c_lrAirUpperLimit-LREAL#4.0) THEN
 	
 	g_xColorSensor := xProductOnAirColor;
 	
@@ -1657,7 +1683,9 @@ IF xClearProducts THEN
 	
 END_IF
 
-// Sensor Forces
+
+
+// --- Sensor Forces ---
 
 IF PistonStartPositionSensorForceTRUE THEN
 	
@@ -1888,6 +1916,8 @@ END_IF
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
 CASE (uiState) OF
 	
 	0:	// Disabled
@@ -1943,34 +1973,44 @@ CASE (uiState) OF
 			
 		END_IF
 	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-// Emergency Management
 
-IF uiState &lt;&gt; 0 AND Emergency THEN
+
+// --- Emergency Management ---
+
+IF uiState &lt;&gt; UINT#0 AND Emergency THEN
 	
 	uiState := 0;
 	g_xMovePistonForward := FALSE;
 	
 END_IF
 
-// Stop Management
 
-IF uiState &lt;&gt; 0 AND uiState &lt;&gt; 1000 AND i_xStop THEN
+
+// --- Stop Management ---
+
+IF uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#1000 AND i_xStop THEN
 	
 	uiState := 1000;
 	
 END_IF
 
-// Hold Management
 
-IF uiState &lt;&gt; 0 AND uiState &lt;&gt; 500 AND uiState &lt;&gt; 1000 AND i_xHold THEN
+
+// --- Hold Management ---
+
+IF uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#500 AND uiState &lt;&gt; UINT#1000 AND i_xHold THEN
 	
 	xHoldRequest := TRUE;
 	
 END_IF
 
-IF uiState &lt;&gt; 500 AND xHoldRequest THEN
+IF uiState &lt;&gt; UINT#500 AND xHoldRequest THEN
 	
 	xHoldRequest := FALSE;
 	uiHoldState := uiState;
@@ -1978,17 +2018,19 @@ IF uiState &lt;&gt; 500 AND xHoldRequest THEN
 	
 END_IF
 
-// Station State Management
 
-IF (uiState = 0)	 	THEN
+
+// --- Station State Management ---
+
+IF (uiState = UINT#0)	 	THEN
 	
 	o_eStationState := EnumStationState.NotRunning;
 	
-ELSIF (uiState = 500)	THEN
+ELSIF (uiState = UINT#500)	THEN
 	
 	o_eStationState := EnumStationState.Holding;
 	
-ELSIF (uiState = 1000) 	THEN
+ELSIF (uiState = UINT#1000) 	THEN
 	
 	o_eStationState := EnumStationState.Stopping;
 	
@@ -2087,6 +2129,8 @@ END_IF
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
 CASE uiState OF
 	
 	0:	// Disabled
@@ -2115,7 +2159,7 @@ CASE uiState OF
 			
 		END_IF
 		
-	30:	// Move Lever Right with Gripper Enabled
+	30:	// Move Lever Right With Gripper Enabled
 		
 		LeverGripper := TRUE;
 		g_xMoveLeverRight := TRUE;
@@ -2143,11 +2187,17 @@ CASE uiState OF
 			
 		END_IF
 	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-// Emergency Management
 
-IF uiState &lt;&gt; 0 AND Emergency THEN
+
+// --- Emergency Management ---
+
+IF uiState &lt;&gt; UINT#0 AND Emergency THEN
 	
 	uiState := 0;
 	LeverGripper := FALSE;
@@ -2155,23 +2205,27 @@ IF uiState &lt;&gt; 0 AND Emergency THEN
 	
 END_IF
 
-// Stop Management
 
-IF uiState &lt;&gt; 0 AND uiState &lt;&gt; 1000 AND i_xStop THEN
+
+// --- Stop Management ---
+
+IF uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#1000 AND i_xStop THEN
 	
 	uiState := 1000;
 	
 END_IF
 
-// Hold Management
 
-IF uiState &lt;&gt; 0 AND uiState &lt;&gt; 500 AND uiState &lt;&gt; 1000 AND i_xHold THEN
+
+// --- Hold Management ---
+
+IF uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#500 AND uiState &lt;&gt; UINT#1000 AND i_xHold THEN
 	
 	xHoldRequest := TRUE;
 	
 END_IF
 
-IF uiState &lt;&gt; 500 AND xHoldRequest THEN
+IF uiState &lt;&gt; UINT#500 AND xHoldRequest THEN
 	
 	xHoldRequest := FALSE;
 	uiHoldState := uiState;
@@ -2179,17 +2233,19 @@ IF uiState &lt;&gt; 500 AND xHoldRequest THEN
 	
 END_IF
 
-// Station State Management
 
-IF (uiState = 0)	 	THEN
+
+// --- Station State Management ---
+
+IF (uiState = UINT#0)	 	THEN
 	
 	o_eStationState := EnumStationState.NotRunning;
 	
-ELSIF (uiState = 500)	THEN
+ELSIF (uiState = UINT#500)	THEN
 	
 	o_eStationState := EnumStationState.Holding;
 	
-ELSIF (uiState = 1000) 	THEN
+ELSIF (uiState = UINT#1000) 	THEN
 	
 	o_eStationState := EnumStationState.Stopping;
 	
@@ -2288,6 +2344,8 @@ END_IF
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
 CASE (uiState) OF
 	
 	0:	// Disabled
@@ -2363,11 +2421,17 @@ CASE (uiState) OF
 			
 		END_IF
 	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-// Emergency Management
 
-IF uiState &lt;&gt; 0 AND Emergency THEN
+
+// --- Emergency Management ---
+
+IF uiState &lt;&gt; UINT#0 AND Emergency THEN
 	
 	uiState := 0;
 	g_xMoveElevatorUp := FALSE;
@@ -2375,23 +2439,27 @@ IF uiState &lt;&gt; 0 AND Emergency THEN
 	
 END_IF
 
-// Stop Management
 
-IF uiState &lt;&gt; 0 AND uiState &lt;&gt; 1000 AND i_xStop THEN
+
+// --- Stop Management ---
+
+IF uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#1000 AND i_xStop THEN
 	
 	uiState := 1000;
 	
 END_IF
 
-// Hold Management
 
-IF uiState &lt;&gt; 0 AND uiState &lt;&gt; 500 AND uiState &lt;&gt; 1000 AND i_xHold THEN
+
+// --- Hold Management ---
+
+IF uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#500 AND uiState &lt;&gt; UINT#1000 AND i_xHold THEN
 	
 	xHoldRequest := TRUE;
 	
 END_IF
 
-IF uiState &lt;&gt; 500 AND uiState &lt;&gt; 20 AND uiState &lt;&gt; 40 AND xHoldRequest THEN
+IF uiState &lt;&gt; UINT#500 AND uiState &lt;&gt; UINT#20 AND uiState &lt;&gt; UINT#40 AND xHoldRequest THEN
 	
 	xHoldRequest := FALSE;
 	uiHoldState := uiState;
@@ -2400,15 +2468,15 @@ IF uiState &lt;&gt; 500 AND uiState &lt;&gt; 20 AND uiState &lt;&gt; 40 AND xHol
 END_IF
 
 // Station State Management
-IF (uiState = 0)	 	THEN
+IF (uiState = UINT#0)	 	THEN
 	
 	o_eStationState := EnumStationState.NotRunning;
 	
-ELSIF (uiState = 500)	THEN
+ELSIF (uiState = UINT#500)	THEN
 	
 	o_eStationState := EnumStationState.Holding;
 	
-ELSIF (uiState = 1000) 	THEN
+ELSIF (uiState = UINT#1000) 	THEN
 	
 	o_eStationState := EnumStationState.Stopping;
 	
@@ -2515,6 +2583,8 @@ END_IF
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
 CASE (uiState) OF
 	
 	0:	// Disabled
@@ -2596,7 +2666,7 @@ CASE (uiState) OF
 			
 		END_IF
 		
-	70:	// Move Product with Air
+	70:	// Move Product With Air
 		
 		AirActuation := TRUE;
 		IF ProductOnTableEntry THEN
@@ -2625,13 +2695,19 @@ CASE (uiState) OF
 			
 		END_IF
 	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-tonDrillingTimer(ET=&gt; );
+tonDrillingTimer();
 
-// Emergency Management
 
-IF uiState &lt;&gt; 0 AND Emergency THEN
+
+// --- Emergency Management ---
+
+IF uiState &lt;&gt; UINT#0 AND Emergency THEN
 	
 	uiState := 0;
 	g_xMoveDrillUp := FALSE;
@@ -2639,23 +2715,27 @@ IF uiState &lt;&gt; 0 AND Emergency THEN
 	
 END_IF
 
-// Stop Management
 
-IF uiState &lt;&gt; 0 AND uiState &lt;&gt; 1000 AND i_xStop THEN
+
+// --- Stop Management ---
+
+IF uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#1000 AND i_xStop THEN
 	
 	uiState := 1000;
 	
 END_IF
 
-// Hold Management
 
-IF uiState &lt;&gt; 0 AND uiState &lt;&gt; 500 AND uiState &lt;&gt; 1000 AND i_xHold THEN
+
+// --- Hold Management ---
+
+IF uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#500 AND uiState &lt;&gt; UINT#1000 AND i_xHold THEN
 	
 	xHoldRequest := TRUE;
 	
 END_IF
 
-IF uiState &lt;&gt; 500 AND uiState &lt;&gt; 10 AND uiState &lt;&gt; 30 AND uiState &lt;&gt; 40 AND uiState &lt;&gt; 50 AND uiState &lt;&gt; 70 AND xHoldRequest THEN
+IF uiState &lt;&gt; UINT#500 AND uiState &lt;&gt; UINT#10 AND uiState &lt;&gt; UINT#30 AND uiState &lt;&gt; UINT#40 AND uiState &lt;&gt; UINT#50 AND uiState &lt;&gt; UINT#70 AND xHoldRequest THEN
 	
 	xHoldRequest := FALSE;
 	uiHoldState := uiState;
@@ -2663,17 +2743,19 @@ IF uiState &lt;&gt; 500 AND uiState &lt;&gt; 10 AND uiState &lt;&gt; 30 AND uiSt
 	
 END_IF
 
-// Station State Management
 
-IF (uiState = 0)	 	THEN
+
+// --- Station State Management ---
+
+IF (uiState = UINT#0)	 	THEN
 	
 	o_eStationState := EnumStationState.NotRunning;
 	
-ELSIF (uiState = 500)	THEN
+ELSIF (uiState = UINT#500)	THEN
 	
 	o_eStationState := EnumStationState.Holding;
 	
-ELSIF (uiState = 1000) 	THEN
+ELSIF (uiState = UINT#1000) 	THEN
 	
 	o_eStationState := EnumStationState.Stopping;
 	
@@ -2788,6 +2870,8 @@ END_IF
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
 CASE (uiState) OF
 	
 	0:	// Disabled
@@ -2871,13 +2955,19 @@ CASE (uiState) OF
 			
 		END_IF
 	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-tonGenericTimer(ET=&gt; );
+tonGenericTimer();
 
-// Emergency Management
 
-IF uiState &lt;&gt; 0 AND Emergency THEN
+
+// --- Emergency Management ---
+
+IF uiState &lt;&gt; UINT#0 AND Emergency THEN
 	
 	uiState := 0;
 	g_xMoveTable := FALSE;
@@ -2885,23 +2975,27 @@ IF uiState &lt;&gt; 0 AND Emergency THEN
 	
 END_IF
 
-// Stop Management
 
-IF uiState &lt;&gt; 0 AND uiState &lt;&gt; 1000 AND i_xStop THEN
+
+// --- Stop Management ---
+
+IF uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#1000 AND i_xStop THEN
 	
 	uiState := 1000;
 	
 END_IF
 
-// Hold Management
 
-IF uiState &lt;&gt; 0 AND uiState &lt;&gt; 500 AND uiState &lt;&gt; 1000 AND i_xHold THEN
+
+// --- Hold Management ---
+
+IF uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#500 AND uiState &lt;&gt; UINT#1000 AND i_xHold THEN
 	
 	xHoldRequest := TRUE;
 	
 END_IF
 
-IF uiState &lt;&gt; 500 AND uiState &lt;&gt; 10 AND uiState &lt;&gt; 40 AND xHoldRequest THEN
+IF uiState &lt;&gt; UINT#500 AND uiState &lt;&gt; UINT#10 AND uiState &lt;&gt; UINT#40 AND xHoldRequest THEN
 	
 	xHoldRequest := FALSE;
 	uiHoldState := uiState;
@@ -2909,17 +3003,19 @@ IF uiState &lt;&gt; 500 AND uiState &lt;&gt; 10 AND uiState &lt;&gt; 40 AND xHol
 	
 END_IF
 
-// Station State Management
 
-IF (uiState = 0)	 	THEN
+
+// --- Station State Management ---
+
+IF (uiState = UINT#0)	 	THEN
 	
 	o_eStationState := EnumStationState.NotRunning;
 	
-ELSIF (uiState = 500)	THEN
+ELSIF (uiState = UINT#500)	THEN
 	
 	o_eStationState := EnumStationState.Holding;
 	
-ELSIF (uiState = 1000) 	THEN
+ELSIF (uiState = UINT#1000) 	THEN
 	
 	o_eStationState := EnumStationState.Stopping;
 	
@@ -2998,6 +3094,8 @@ END_IF
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
 CASE uiState OF
 	
 	0:	// Machine Not Running
@@ -3191,7 +3289,7 @@ CASE uiState OF
 			
 		END_IF
 		
-	110:	// Move Product Forward with Air Actuation
+	110:	// Move Product Forward With Air Actuation
 		
 		AirActuation := TRUE;
 		IF ProductOnTableEntry THEN
@@ -3246,7 +3344,7 @@ CASE uiState OF
 		
 	1000:	// Stop State
 		
-		// Product in Feed
+		// Product In Feed
 		ProductsInFeedEnable := FALSE;
 		
 		// Pistons
@@ -3302,34 +3400,38 @@ CASE uiState OF
 			
 		END_IF
 		
-		IF PistonStartPositionSensor AND LeverLeftPositionSensor AND ElevatorBottomSensor AND
-			DrillTopSensor AND TablePickupPositionSensor THEN
+		IF	PistonStartPositionSensor AND LeverLeftPositionSensor AND ElevatorBottomSensor	AND
+			DrillTopSensor AND TablePickupPositionSensor									THEN
 			
 			uiState := 0;
 			
 		END_IF
 	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-IF uiState &lt;&gt; 0 AND StopButton THEN
+IF uiState &lt;&gt; UINT#0 AND StopButton THEN
 	
 	uiState := 1000;
 	
 END_IF
 
-IF uiState &lt;&gt; 0 AND EmergencyButton THEN
+IF uiState &lt;&gt; UINT#0 AND EmergencyButton THEN
 	
 	uiState := 0;
 	
 END_IF
 
-IF uiState &lt;&gt; 0 AND uiState &lt;&gt; 500 AND uiState &lt;&gt; 1000 AND HoldButton THEN
+IF uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#500 AND uiState &lt;&gt; UINT#1000 AND HoldButton THEN
 	
 	xHoldRequest := TRUE;
 	
 END_IF
 
-IF uiState &lt;&gt; 80 AND uiState &lt;&gt; 90 AND uiState &lt;&gt; 110 AND uiState &lt;&gt; 120 AND uiState &lt;&gt; 500 AND xHoldRequest THEN
+IF uiState &lt;&gt; UINT#80 AND uiState &lt;&gt; UINT#90 AND uiState &lt;&gt; UINT#110 AND uiState &lt;&gt; UINT#120 AND uiState &lt;&gt; UINT#500 AND xHoldRequest THEN
 	
 	xHoldRequest := FALSE;
 	uiHoldState := uiState;
@@ -3337,7 +3439,7 @@ IF uiState &lt;&gt; 80 AND uiState &lt;&gt; 90 AND uiState &lt;&gt; 110 AND uiSt
 	
 END_IF
 
-tonGenericTimer(ET=&gt; );
+tonGenericTimer();
 </xhtml>
                   </ST>
                 </body>
@@ -3704,6 +3806,8 @@ tonGenericTimer(ET=&gt; );
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
 StationCall_Action();
 
 CASE (uiState) OF
@@ -3736,11 +3840,11 @@ CASE (uiState) OF
 		
 	10:	// Wait for All Stations to Be Running
 		
-		IF ExtractionStation.o_eStationState = EnumStationState.Running AND
-			LeverStation.o_eStationState = EnumStationState.Running AND
-			ElevatorStation.o_eStationState = EnumStationState.Running AND
-			DrillingStation.o_eStationState = EnumStationState.Running AND
-			TableStation.o_eStationState = EnumStationState.Running THEN
+		IF	ExtractionStation.o_eStationState = EnumStationState.Running	AND
+			LeverStation.o_eStationState = EnumStationState.Running			AND
+			ElevatorStation.o_eStationState = EnumStationState.Running		AND
+			DrillingStation.o_eStationState = EnumStationState.Running		AND
+			TableStation.o_eStationState = EnumStationState.Running			THEN
 			
 			ExtractionStation.i_xStart	:= FALSE;
 			LeverStation.i_xStart 		:= FALSE;
@@ -3756,12 +3860,12 @@ CASE (uiState) OF
 		
 	500:	// Hold State
 		
-		IF ExtractionStation.o_eStationState = EnumStationState.Holding AND
-			LeverStation.o_eStationState = EnumStationState.Holding AND
-			ElevatorStation.o_eStationState = EnumStationState.Holding AND
-			DrillingStation.o_eStationState = EnumStationState.Holding AND
-			TableStation.o_eStationState = EnumStationState.Holding AND
-			NOT HoldButton THEN
+		IF	ExtractionStation.o_eStationState = EnumStationState.Holding	AND
+			LeverStation.o_eStationState = EnumStationState.Holding			AND
+			ElevatorStation.o_eStationState = EnumStationState.Holding		AND
+			DrillingStation.o_eStationState = EnumStationState.Holding		AND
+			TableStation.o_eStationState = EnumStationState.Holding			AND
+			NOT HoldButton													THEN
 			
 			ExtractionStation.i_xHold	:= FALSE;
 			LeverStation.i_xHold		:= FALSE;
@@ -3775,19 +3879,25 @@ CASE (uiState) OF
 		
 	1000:	// Stop State
 		
-		IF ExtractionStation.o_eStationState = EnumStationState.NotRunning AND
-			LeverStation.o_eStationState = EnumStationState.NotRunning AND
-			ElevatorStation.o_eStationState = EnumStationState.NotRunning AND
-			DrillingStation.o_eStationState = EnumStationState.NotRunning AND
-			TableStation.o_eStationState = EnumStationState.NotRunning THEN
+		IF	ExtractionStation.o_eStationState = EnumStationState.NotRunning	AND
+			LeverStation.o_eStationState = EnumStationState.NotRunning		AND
+			ElevatorStation.o_eStationState = EnumStationState.NotRunning	AND
+			DrillingStation.o_eStationState = EnumStationState.NotRunning	AND
+			TableStation.o_eStationState = EnumStationState.NotRunning		THEN
 			
 			uiState := 0;
 			
 		END_IF
 	
+ELSE
+	
+	uiState := 0;	// Unknown State: Back to 0
+	
 END_CASE
 
-// Emergency Management
+
+
+// --- Emergency Management ---
 
 IF EmergencyButton THEN
 	
@@ -3795,9 +3905,11 @@ IF EmergencyButton THEN
 	
 END_IF
 
-// Stop Management
 
-IF StopButton AND uiState &lt;&gt; 0 AND uiState &lt;&gt; 1000 THEN
+
+// --- Stop Management ---
+
+IF StopButton AND uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#1000 THEN
 	
 	ExtractionStation.i_xStop := TRUE;
 	LeverStation.i_xStop := TRUE;
@@ -3809,9 +3921,11 @@ IF StopButton AND uiState &lt;&gt; 0 AND uiState &lt;&gt; 1000 THEN
 	
 END_IF
 
-// Hold Management
 
-IF HoldButton AND uiState &lt;&gt; 0 AND uiState &lt;&gt; 1000 AND uiState &lt;&gt; 500 THEN
+
+// --- Hold Management ---
+
+IF HoldButton AND uiState &lt;&gt; UINT#0 AND uiState &lt;&gt; UINT#1000 AND uiState &lt;&gt; UINT#500 THEN
 	
 	ExtractionStation.i_xHold	:= TRUE;
 	LeverStation.i_xHold		:= TRUE;
