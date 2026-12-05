@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "screens": [
+    {
+      "name": "Line",
+      "title": "Bottle filling and capping",
+      "subtitle": "Codesys Course Project 10",
+      "theme": "light",
+      "icon": "home",
+      "info": [
+        {
+          "label": "Filled",
+          "value": "GVL_Line.g_udiBottlesFilled"
+        },
+        {
+          "label": "Capped",
+          "value": "GVL_Line.g_udiBottlesCapped"
+        }
+      ],
+      "machine": {
+        "states": [
+          {
+            "on": "GVL_Line.g_xLineFault",
+            "text": "Fault",
+            "tone": "alarm"
+          },
+          {
+            "on": "GVL_Line.g_xLineStopping",
+            "text": "Stopping",
+            "tone": "warn"
+          },
+          {
+            "on": "GVL_Line.g_xLineRunning",
+            "text": "Running",
+            "tone": "ok"
+          }
+        ],
+        "idle": {
+          "text": "Stopped",
+          "tone": "neutral"
+        },
+        "start": "GVL_Buttons.g_xStart",
+        "stop": "GVL_Buttons.g_xStop",
+        "reset": "GVL_Buttons.g_xReset"
+      },
+      "login": false,
+      "size": "1280x720",
+      "grid": [
+        12,
+        8
+      ],
+      "widgets": [
+        {
+          "type": "line",
+          "at": [
+            1,
+            1,
+            12,
+            3
+          ],
+          "stations": [
+            {
+              "name": "Conveyor",
+              "tag": "M-101",
+              "symbol": "conveyor",
+              "on": "GVL_Actuators.g_xConveyorRun"
+            },
+            {
+              "name": "Filler",
+              "tag": "FS-201",
+              "symbol": "control_valve",
+              "on": "GVL_Actuators.g_xFillValve",
+              "fault": "GVL_Line.g_xLineFault",
+              "value": "GVL_Line.g_rFillLevel",
+              "unit": "%"
+            },
+            {
+              "name": "Capper",
+              "tag": "CS-301",
+              "symbol": "motor",
+              "on": "GVL_Actuators.g_xCapperTwist",
+              "value": "GVL_Line.g_uiCapsInMagazine",
+              "unit": "caps"
+            },
+            {
+              "name": "Exit",
+              "tag": "PE-401",
+              "symbol": "level_switch",
+              "on": "GVL_Sensors.g_xBottleAtExit"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "at": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "title": "Fill level",
+          "icon": "level",
+          "value": "GVL_Line.g_rFillLevel",
+          "min": 0,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "type": "value",
+          "at": [
+            4,
+            4,
+            3,
+            3
+          ],
+          "title": "Caps in magazine",
+          "icon": "count",
+          "value": "GVL_Line.g_uiCapsInMagazine",
+          "min": 0,
+          "max": 50
+        },
+        {
+          "type": "status",
+          "at": [
+            7,
+            4,
+            3,
+            3
+          ],
+          "title": "Filling station",
+          "icon": "valve",
+          "items": [
+            {
+              "label": "Bottle at filler",
+              "on": "GVL_Sensors.g_xBottleAtFill"
+            },
+            {
+              "label": "Nozzle down",
+              "on": "GVL_Sensors.g_xNozzleDown"
+            },
+            {
+              "label": "Fill valve open",
+              "off": "Fill valve closed",
+              "on": "GVL_Actuators.g_xFillValve"
+            },
+            {
+              "label": "Level high",
+              "on": "GVL_Sensors.g_xLevelHigh"
+            }
+          ]
+        },
+        {
+          "type": "status",
+          "at": [
+            10,
+            4,
+            3,
+            3
+          ],
+          "title": "Capping station",
+          "icon": "machine",
+          "items": [
+            {
+              "label": "Bottle at capper",
+              "on": "GVL_Sensors.g_xBottleAtCap"
+            },
+            {
+              "label": "Capper down",
+              "on": "GVL_Sensors.g_xCapperDown"
+            },
+            {
+              "label": "Spindle turning",
+              "on": "GVL_Actuators.g_xCapperTwist"
+            },
+            {
+              "label": "Cap available",
+              "on": "GVL_Sensors.g_xCapAvailable"
+            }
+          ]
+        },
+        {
+          "type": "switch",
+          "at": [
+            1,
+            7,
+            3,
+            2
+          ],
+          "title": "Emergency stop circuit",
+          "icon": "alarm",
+          "variable": "GVL_Buttons.g_xEmergencyOk"
+        }
+      ]
+    }
+  ]
+}
