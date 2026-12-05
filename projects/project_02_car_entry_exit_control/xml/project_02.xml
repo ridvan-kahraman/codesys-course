@@ -153,6 +153,8 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
 rtS01RTrig(CLK:=xSensor1);
 rtS02RTrig(CLK:=xSensor2);
 ftS01FTrig(CLK:=xSensor1);
