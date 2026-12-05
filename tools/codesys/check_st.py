@@ -472,7 +472,7 @@ def check_alignment(path, lines, start, rep):
             if not re.match(r"^\t*" + kw + r"\t", lines[i]):
                 rep.add(path, i + 1, "ALIGN", "multi-line %s: TAB after '%s'" % (kw, kw))
             cols = []
-            for k in block:
+            for k in block:                 # this condition only, IF .. THEN
                 c = code_of(lines[k])
                 m = LINE_OP.search(c)
                 if not m:
@@ -487,17 +487,20 @@ def check_alignment(path, lines, start, rep):
             continue
         # call with formal parameters
         if CALL_OPEN.match(code):
+            # only this call's own parameters (one TAB deeper than the call line);
+            # a nested call inside a parameter is checked on its own
+            own = len(code) - len(code.lstrip("	")) + 1
             cols = []
+            depth = code.count("(") - code.count(")")
             j = i + 1
-            while j < len(lines) and j - i < 60:
+            while j < len(lines) and j - i < 60 and depth > 0:
                 c = code_of(lines[j])
                 m = PARAM.match(c)
-                if m:
+                if m and len(m.group(1)) == own:
                     if m.group(3) == "" or " " in m.group(3):
                         rep.add(path, j + 1, "ALIGN", "TAB between parameter '%s' and '%s'" % (m.group(2), m.group(4)))
                     cols.append(visual_col(c[:m.start(4)]))
-                if c.rstrip().endswith(");"):
-                    break
+                depth += c.count("(") - c.count(")")
                 j += 1
             if len(set(cols)) > 1:
                 rep.add(path, i + 1, "ALIGN", "':=' / '=>' of the call parameters must stand in one TAB column")
