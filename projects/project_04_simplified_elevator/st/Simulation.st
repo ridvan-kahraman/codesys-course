@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 04
 * Brief		: Simulation Program
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -27,6 +27,8 @@ VAR CONSTANT
 END_VAR
 
 
+// --- Main Logic ---
+
 IF g_xCmdElevatorUp AND CurrentElevatorPosition < c_uiUpperPositionLimit THEN
 	
 	CurrentElevatorPosition := CurrentElevatorPosition + uiElevatorVelocity;
@@ -39,10 +41,10 @@ IF g_xCmdElevatorDown AND CurrentElevatorPosition > c_uiLowerPositionLimit THEN
 	
 END_IF
 
-g_xOnFloor := CurrentElevatorposition MOD 100 = 0;
+g_xOnFloor := CurrentElevatorposition MOD UDINT#100 = UDINT#0;
 
 IF g_xOnFloor THEN
 	
-	CurrentElevatorFloor := CurrentElevatorPosition / 100;
+	CurrentElevatorFloor := CurrentElevatorPosition / UDINT#100;
 	
 END_IF

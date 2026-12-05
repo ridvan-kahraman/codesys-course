@@ -150,9 +150,9 @@
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
-// Buttons Scan
+// --- Buttons Scan ---
 
-FOR udiIndex := 0 TO 10 DO
+FOR udiIndex := UDINT#0 TO UDINT#10 DO
 	
 	IF FloorButtons[udiIndex] THEN
 		
@@ -162,7 +162,9 @@ FOR udiIndex := 0 TO 10 DO
 	
 END_FOR
 
-// Elevator Controls
+
+
+// --- Elevator Controls ---
 
 IF CurrentElevatorFloor &lt; udiRequestedFloor THEN
 	
@@ -248,6 +250,8 @@ END_IF
                 <body>
                   <ST>
                     <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// --- Main Logic ---
+
 IF g_xCmdElevatorUp AND CurrentElevatorPosition &lt; c_uiUpperPositionLimit THEN
 	
 	CurrentElevatorPosition := CurrentElevatorPosition + uiElevatorVelocity;
@@ -260,11 +264,11 @@ IF g_xCmdElevatorDown AND CurrentElevatorPosition &gt; c_uiLowerPositionLimit TH
 	
 END_IF
 
-g_xOnFloor := CurrentElevatorposition MOD 100 = 0;
+g_xOnFloor := CurrentElevatorposition MOD UDINT#100 = UDINT#0;
 
 IF g_xOnFloor THEN
 	
-	CurrentElevatorFloor := CurrentElevatorPosition / 100;
+	CurrentElevatorFloor := CurrentElevatorPosition / UDINT#100;
 	
 END_IF
 </xhtml>

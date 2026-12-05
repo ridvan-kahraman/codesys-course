@@ -3,7 +3,7 @@
 * Project	: Codesys Course Project 04
 * Brief		: Main Program
 * Version	: v1.0.0
-* Date		: 2026-12-03
+* Date		: 2026-12-05
 * Author	: Ridvan Kahraman
 * Copyright	: (c) 2026 IGNI Code
 *******************************************************************************)
@@ -20,9 +20,9 @@ VAR
 END_VAR
 
 
-// Buttons Scan
+// --- Buttons Scan ---
 
-FOR udiIndex := 0 TO 10 DO
+FOR udiIndex := UDINT#0 TO UDINT#10 DO
 	
 	IF FloorButtons[udiIndex] THEN
 		
@@ -32,7 +32,9 @@ FOR udiIndex := 0 TO 10 DO
 	
 END_FOR
 
-// Elevator Controls
+
+
+// --- Elevator Controls ---
 
 IF CurrentElevatorFloor < udiRequestedFloor THEN
 	
